@@ -1,132 +1,1113 @@
-const SHEET_NAME = 'O-NET_69_Results';
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>สื่อ CAI เตรียมสอบ O-NET วิทยาศาสตร์ ป.6 ปีการศึกษา 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#38bdf8;--sky-d:#0284c7;--sky-l:#e0f2fe;
+  --mint:#34d399;--mint-d:#059669;--mint-l:#d1fae5;
+  --sun:#fde047;--sun-l:#fef9c3;--sun-d:#ca8a04;
+  --coral:#fb7185;--coral-l:#ffe4e6;--coral-d:#e11d48;
+  --ink:#1e293b;--muted:#475569;--bg:#f0f9ff;--card:#ffffff;--line:#e2e8f0;
+  --r:18px;--sh:0 8px 24px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Sarabun',sans-serif;line-height:1.55}
+h1,h2,h3,h4,button,.font-p{font-family:'Prompt',sans-serif}
+body{background-image:radial-gradient(#bae6fd 1px,transparent 1px),radial-gradient(#a7f3d0 1px,transparent 1px);background-size:36px 36px;background-position:0 0,18px 18px;min-height:100vh}
+.hidden{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 72px}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--sky-l);box-shadow:0 2px 12px rgba(15,23,42,.06)}
+.topbar-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--sky-d);font-size:1.05rem}
+.brand-ico{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--sky),var(--mint));display:grid;place-items:center;font-size:1.3rem;color:#fff;box-shadow:0 4px 10px rgba(56,189,248,.3)}
+.user-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.9rem}
+.pill{background:var(--sky-l);color:var(--sky-d);padding:5px 12px;border-radius:999px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.pill.mint{background:var(--mint-l);color:var(--mint-d)}
+.pill.sun{background:var(--sun-l);color:#854d0e}
+.pill.coral{background:var(--coral-l);color:var(--coral-d)}
+.pbar-wrap{width:110px;height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--mint));transition:width .4s ease}
+/* Buttons */
+.btn{border:none;border-radius:12px;padding:9px 15px;font-weight:600;font-size:.93rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,var(--sky-d),#0ea5e9);color:#fff;box-shadow:0 4px 12px rgba(2,132,199,.25)}
+.btn-p:hover{filter:brightness(1.05)}
+.btn-m{background:linear-gradient(135deg,var(--mint-d),var(--mint));color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.2)}
+.btn-y{background:var(--sun);color:#713f12}
+.btn-r{background:var(--coral-l);color:var(--coral-d)}
+.btn-g{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-g:hover{border-color:var(--sky)}
+.btn-sm{padding:6px 11px;font-size:.82rem;border-radius:10px}
+/* Nav Tabs */
+.nav{max-width:1040px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto}
+.tab{flex:1;min-width:125px;background:#fff;border:2px solid transparent;border-radius:14px;padding:10px 12px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,.05);transition:.15s;white-space:nowrap}
+.tab.active{background:var(--sky-d);color:#fff;box-shadow:0 6px 16px rgba(2,132,199,.25)}
+/* Cards & Grid */
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--sh);border:1.5px solid #f1f5f9;margin-bottom:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{padding:16px;border-radius:16px;text-align:center;border:1.5px solid transparent}
+.stat .num{font-size:1.85rem;font-weight:700;font-family:'Prompt',sans-serif;line-height:1.1}
+.stat.sky{background:var(--sky-l);color:var(--sky-d)}
+.stat.mint{background:var(--mint-l);color:var(--mint-d)}
+.stat.sun{background:var(--sun-l);color:#854d0e}
+.stat.coral{background:var(--coral-l);color:var(--coral-d)}
+/* Login */
+.login-bg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{max-width:460px;width:100%;background:#fff;border-radius:26px;padding:28px;box-shadow:0 16px 40px rgba(2,132,199,.16);border:3px solid var(--sky-l);text-align:center}
+.mascot{font-size:3.5rem;animation:bob 2.6s ease-in-out infinite;display:inline-block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .25s ease}
+.field{text-align:left;margin-bottom:13px}
+.field label{display:block;font-weight:600;margin-bottom:4px;font-family:'Prompt',sans-serif;font-size:.92rem;color:var(--ink)}
+.field input,.field select{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:12px;font-size:1rem;font-family:'Sarabun',sans-serif;outline:none;transition:.15s}
+.field input:focus,.field select:focus{border-color:var(--sky)}
+/* Knowledge Accordion */
+details.kcard{background:#fff;border:2px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:.15s}
+details.kcard[open]{border-color:var(--sky);box-shadow:0 6px 18px rgba(56,189,248,.12)}
+details.kcard.done{border-color:var(--mint)}
+details.kcard summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:'Prompt',sans-serif;font-weight:600;background:#f8fafc}
+details.kcard summary::-webkit-details-marker{display:none}
+.kbody{padding:16px 18px;border-top:1px solid var(--line)}
+.kbox{background:var(--sun-l);border-left:5px solid var(--sun-d);padding:11px 14px;border-radius:10px;margin:12px 0;font-size:.95rem}
+.ktable{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+.ktable th,.ktable td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.ktable th{background:var(--sky-l);color:var(--sky-d);font-family:'Prompt',sans-serif;font-weight:600}
+.ind-tag{display:inline-block;background:#f1f5f9;color:var(--muted);padding:2px 8px;border-radius:8px;font-size:.78rem;margin:2px 3px 2px 0;font-weight:600}
+/* Quiz */
+.q-box{background:#fff;border:2px solid var(--sky-l);border-radius:18px;padding:18px;margin-bottom:16px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:2px solid var(--line);border-radius:13px;margin:8px 0;cursor:pointer;transition:.12s;background:#fff}
+.opt:hover{border-color:var(--sky);background:#f8fafc}
+.opt.sel{border-color:var(--sky-d);background:var(--sky-l)}
+.opt.correct{border-color:var(--mint-d);background:var(--mint-l)}
+.opt.wrong{border-color:var(--coral-d);background:var(--coral-l)}
+.qnum-bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.qdot{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-family:'Prompt',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer}
+.qdot.ans{background:var(--sky-l);border-color:var(--sky);color:var(--sky-d)}
+.qdot.cur{background:var(--sky-d);border-color:var(--sky-d);color:#fff}
+.cmc-table{width:100%;border-collapse:collapse;margin-top:10px}
+.cmc-table th,.cmc-table td{border:1.5px solid var(--line);padding:9px;font-size:.94rem}
+.cmc-table th{background:var(--sky-l);color:var(--sky-d);font-family:'Prompt',sans-serif}
+.cmc-cell{text-align:center;width:82px}
+.exp-box{background:#f0fdf4;border:1.5px solid var(--mint);border-radius:12px;padding:11px 14px;margin-top:10px;font-size:.93rem}
+.exp-box.bad{background:#fff1f2;border-color:var(--coral)}
+/* Toast & Confetti */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 20px;border-radius:999px;font-family:'Prompt',sans-serif;font-size:.9rem;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;z-index:99;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+/* Teacher table */
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{background:#f1f5f9;font-family:'Prompt',sans-serif;white-space:nowrap}
+.note{font-size:.84rem;color:var(--muted)}
+.strand-hdr{margin:18px 0 8px;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,var(--sky-l),var(--mint-l));font-family:'Prompt',sans-serif;font-weight:700;color:var(--sky-d);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.timer{font-family:'Prompt',sans-serif;font-weight:700;font-size:1rem;padding:6px 12px;border-radius:10px;background:var(--sun-l);color:#854d0e}
+.timer.urgent{background:var(--coral-l);color:var(--coral-d)}
+@media (max-width:600px){
+  .wrap{padding:12px 10px 64px}.card{padding:15px}
+  .brand span{font-size:.92rem}.cmc-cell{width:62px}
+}
+@media print{
+  body{background:#fff!important}
+  .topbar,.nav,.no-print,#loginView,#teacherView,#learnView,#quizView{display:none!important}
+  #printArea{display:block!important}
+  .card{box-shadow:none;border:1px solid #cbd5e1}
+}
+</style>
+</head>
+<body>
 
-// ใช้เปิดลิงก์ผ่านเบราว์เซอร์เพื่อทดสอบว่าสคริปต์ทำงานอยู่หรือไม่
-function doGet(e) {
-  return ContentService
-    .createTextOutput(JSON.stringify({
-      status: 'ok',
-      message: 'Web App พร้อมรับข้อมูลคะแนน O-NET วิทยาศาสตร์ ป.6 ปี 2569 แล้ว'
-    }))
-    .setMimeType(ContentService.MimeType.JSON);
+<!-- ==================== LOGIN VIEW ==================== -->
+<div id="loginView" class="login-bg">
+  <div class="login-card pop">
+    <div class="mascot">🔬✨</div>
+    <h1 style="margin:6px 0 2px;font-size:1.45rem;color:var(--sky-d)">พิชิต O-NET วิทยาศาสตร์ ป.6</h1>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:.93rem">ปีการศึกษา 2569 • ครบ 4 สาระ 9 มาตรฐาน 60 ตัวชี้วัด</p>
+    <form id="loginForm">
+      <div class="field"><label for="inName">ชื่อ-นามสกุล</label><input id="inName" required placeholder="เช่น เด็กหญิงใจดี รักเรียน"></div>
+      <div class="grid g2" style="gap:10px">
+        <div class="field"><label for="inRoom">ระดับชั้น/ห้อง</label><input id="inRoom" required placeholder="เช่น ป.6/1"></div>
+        <div class="field"><label for="inNo">เลขที่</label><input id="inNo" type="number" min="1" max="99" required placeholder="เช่น 12"></div>
+      </div>
+      <button type="submit" class="btn btn-p" style="width:100%;padding:12px;font-size:1.02rem;margin-top:6px">🚀 เริ่มเรียนกันเลย!</button>
+    </form>
+    <p class="note" style="margin-top:12px">ข้อมูลจะถูกบันทึกไว้ในเครื่องนี้ และไม่หายเมื่อรีเฟรชหน้าเว็บ</p>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="appView" class="hidden">
+  <header class="topbar no-print">
+    <div class="topbar-in">
+      <div class="brand"><div class="brand-ico">🧪</div><span>O-NET วิทย์ ป.6 (2569)</span></div>
+      <div class="user-strip">
+        <span class="pill" id="uBadge"></span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="pbar-wrap"><div class="pbar-fill" id="topBar" style="width:0%"></div></div>
+          <span id="topPct" class="font-p" style="font-size:.82rem;font-weight:700;color:var(--sky-d)">0%</span>
+        </div>
+        <button class="btn btn-g btn-sm" id="btnSound" onclick="toggleSound()">🔊 เปิดเสียง</button>
+        <button class="btn btn-r btn-sm" onclick="switchStudent()">🔁 เปลี่ยนผู้เรียน</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav no-print">
+    <button class="tab active" data-tab="dashboard" onclick="goTab('dashboard')">📊 พัฒนาการของฉัน</button>
+    <button class="tab" data-tab="learn" onclick="goTab('learn')">📘 ใบความรู้ (9 มาตรฐาน)</button>
+    <button class="tab" data-tab="quiz" onclick="goTab('quiz')">📝 แบบทดสอบ O-NET</button>
+    <button class="tab" data-tab="teacher" onclick="goTab('teacher')">👩‍🏫 สำหรับครู</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- DASHBOARD -->
+    <section id="dashboardView" class="pop">
+      <div class="card" style="background:linear-gradient(135deg,#e0f2fe,#d1fae5);border:none">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <h2 style="margin:0 0 4px;color:var(--sky-d)" id="greetText">สวัสดีคนเก่ง!</h2>
+            <p style="margin:0;color:#0f172a">โครงสร้างข้อสอบจริง: <b>20 ข้อ 100 คะแนน เวลา 60 นาที</b> (ปรนัย 18 ข้อ = 90 คะแนน • เลือกตอบเชิงซ้อน 2 ข้อ = 10 คะแนน)</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-p" onclick="startQuiz('pre')">เริ่ม Pre-test</button>
+            <button class="btn btn-m" onclick="goTab('learn')">อ่านใบความรู้</button>
+            <button class="btn btn-g" onclick="printMyReport()">🖨️ พิมพ์ใบสรุปผล</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="stat sky"><div>อ่านใบความรู้แล้ว</div><div class="num" id="stRead">0/9</div><div class="note" id="stReadPct">0%</div></div>
+        <div class="stat sun"><div>ก่อนเรียน (Pre-test)</div><div class="num" id="stPre">-</div><div class="note">เต็ม 100 คะแนน</div></div>
+        <div class="stat mint"><div>หลังเรียน (Post-test)</div><div class="num" id="stPost">-</div><div class="note">เต็ม 100 คะแนน</div></div>
+        <div class="stat coral"><div>คะแนนพัฒนาการ</div><div class="num" id="stGain">-</div><div class="note">เทียบหลัง - ก่อน</div></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px;color:var(--sky-d)">📈 กราฟวิเคราะห์จุดแข็ง-จุดที่ควรทบทวน (แยกตามมาตรฐาน)</h3>
+        <p class="note" style="margin:0 0 12px">แท่งสีฟ้า = ก่อนเรียน (Pre-test) • แท่งสีมิ้นต์ = หลังเรียน (Post-test) (แสดงเป็นร้อยละของแต่ละมาตรฐาน)</p>
+        <div id="chartBox" style="overflow-x:auto"></div>
+      </div>
+
+      <div class="card" id="adviceCard"></div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;color:var(--sky-d)">📋 ความคืบหน้าการอ่านใบความรู้แต่ละมาตรฐาน</h3>
+        <div id="dashReadList" class="grid g3"></div>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="learnView" class="hidden pop">
+      <div class="card">
+        <h2 style="margin:0 0 4px;color:var(--sky-d)">📘 ใบความรู้เชิงโต้ตอบ (ตามผังข้อสอบ O-NET 2569)</h2>
+        <p class="note" style="margin:0">แตะเปิดการ์ดทีละมาตรฐาน อ่านเสร็จแล้วกด <b>"อ่านจบแล้ว / เข้าใจบทนี้แล้ว"</b> เพื่อบันทึกความก้าวหน้าและไปฝึกทำข้อสอบเฉพาะเรื่องได้ทันที</p>
+      </div>
+      <div id="learnContainer"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizView" class="hidden pop">
+      <div id="quizMenu">
+        <div class="card">
+          <h2 style="margin:0 0 4px;color:var(--sky-d)">📝 โหมดแบบทดสอบ O-NET วิทยาศาสตร์ ป.6</h2>
+          <p class="note" style="margin:0">ข้อสอบจำลองสร้างขึ้นให้ตรงตามสาระ ตัวชี้วัด และสัดส่วนใน Test Blueprint 2569 ทุกข้อ (แนะนำให้ครูตรวจทานความเหมาะสมก่อนใช้จริง)</p>
+          <div class="grid g2" style="margin-top:14px">
+            <div class="card" style="margin:0;background:var(--sun-l);border:2px solid #fde047">
+              <h3 style="margin:0 0 6px;color:#854d0e">1) แบบทดสอบก่อนเรียน (Pre-test)</h3>
+              <p style="margin:0 0 10px;font-size:.93rem">20 ข้อ 100 คะแนน (ปรนัย 18 + เลือกตอบเชิงซ้อน 2) • ส่งแล้วดูคะแนนและกราฟพื้นฐาน ไม่เฉลยล่วงหน้า (เว้นแต่ครูเปิดให้ดู)</p>
+              <button class="btn btn-y" onclick="startQuiz('pre')">เริ่มทำ Pre-test</button>
+            </div>
+            <div class="card" style="margin:0;background:var(--mint-l);border:2px solid var(--mint)">
+              <h3 style="margin:0 0 6px;color:var(--mint-d)">2) หลังเรียน / จำลองสอบจริง (Post-test)</h3>
+              <p style="margin:0 0 10px;font-size:.93rem">20 ข้อคู่ขนาน 100 คะแนน • <b>จับเวลา 60 นาที</b> ส่งแล้วเห็นคะแนนพัฒนาการและเฉลยละเอียดครบทุกข้อ</p>
+              <button class="btn btn-m" onclick="startQuiz('post')">เริ่มทำ Post-test</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;color:var(--sky-d)">3) ฝึกทำรายมาตรฐาน / ตัวชี้วัด (เฉลยละเอียดทันที)</h3>
+          <div id="practiceGrid" class="grid g3"></div>
+        </div>
+      </div>
+
+      <div id="quizRun" class="hidden">
+        <div class="card" style="position:sticky;top:66px;z-index:20;padding:12px 16px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+            <div><b id="qzTitle" class="font-p" style="color:var(--sky-d)"></b> <span id="qzSub" class="note"></span></div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span id="qzTimer" class="timer hidden">60:00</span>
+              <button class="btn btn-g btn-sm" onclick="exitQuiz()">ยกเลิก/ออก</button>
+              <button class="btn btn-m btn-sm" id="btnSubmitQuiz" onclick="submitQuiz()">ส่งคำตอบ</button>
+            </div>
+          </div>
+          <div class="qnum-bar" id="qDots"></div>
+        </div>
+        <div id="qArea"></div>
+      </div>
+
+      <div id="quizResult" class="hidden"></div>
+    </section>
+
+    <!-- TEACHER -->
+    <section id="teacherView" class="hidden pop">
+      <div id="tLock" class="card" style="max-width:420px;margin:20px auto;text-align:center">
+        <div style="font-size:2.6rem">🔐</div>
+        <h3 style="margin:6px 0">พื้นที่สำหรับครูผู้สอน</h3>
+        <p class="note">กรอกรหัส PIN เพื่อดูผลนักเรียนและตั้งค่าแบบทดสอบ (เริ่มต้น: <code>1234</code>)</p>
+        <input id="pinIn" type="password" inputmode="numeric" placeholder="กรอกรหัส PIN" style="width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;text-align:center;font-size:1.1rem;margin-bottom:10px">
+        <button class="btn btn-p" style="width:100%" onclick="unlockTeacher()">เข้าสู่หน้าครู</button>
+      </div>
+
+      <div id="tPanel" class="hidden">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+            <h2 style="margin:0;color:var(--sky-d)">👩‍🏫 สรุปผลและตั้งค่าสำหรับครู</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-m btn-sm" onclick="exportCSV()">📥 ส่งออก CSV (Excel ภาษาไทย)</button>
+              <button class="btn btn-g btn-sm" onclick="lockTeacher()">🔒 ล็อกหน้าครู</button>
+            </div>
+          </div>
+          <div class="grid g2" style="margin-top:14px">
+            <div style="background:#f8fafc;padding:12px;border-radius:12px;border:1px solid var(--line)">
+              <b class="font-p">⚙️ การตั้งค่าการสอบ</b>
+              <div style="margin-top:8px">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                  <input type="checkbox" id="chkPreRev" onchange="saveSettings()"> อนุญาตให้ดูเฉลยหลังทำ Pre-test
+                </label>
+              </div>
+              <div style="margin-top:10px">
+                <label class="font-p" style="font-size:.86rem">เกณฑ์คะแนนบางส่วน (เลือกตอบเชิงซ้อน 4 ข้อย่อย = 5 คะแนน):</label>
+                <select id="selPartial" onchange="saveSettings()" style="width:100%;padding:7px;border-radius:8px;border:1.5px solid var(--line);margin-top:4px">
+                  <option value="stepped_0_2_5">ขั้นบันได: ถูก 4=5, ถูก 3=2, ถูก 0-2=0 (ค่าเริ่มต้น)</option>
+                  <option value="proportional">ตามสัดส่วน: ข้อย่อยละ 1.25 คะแนน</option>
+                  <option value="all_or_nothing">ถูกครบทั้งหมดเท่านั้น: ถูก 4=5, อื่นๆ=0</option>
+                </select>
+              </div>
+            </div>
+            <div style="background:#f8fafc;padding:12px;border-radius:12px;border:1px solid var(--line)">
+              <b class="font-p">☁️ เชื่อมต่อ Google Sheets (Apps Script Webhook)</b>
+              <input id="gasUrlIn" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:8px;border-radius:8px;border:1.5px solid var(--line);margin:6px 0;font-size:.84rem">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-p btn-sm" onclick="saveGasUrl()">บันทึก URL</button>
+                <button class="btn btn-g btn-sm" onclick="testWebhook()">ทดสอบส่ง</button>
+                <button class="btn btn-y btn-sm" onclick="resendUnsent()">ส่งรายการค้าง</button>
+              </div>
+              <div class="note" id="gasStatus" style="margin-top:5px"></div>
+            </div>
+          </div>
+          <p class="note" style="margin:10px 0 0">* ถ้าต้องการให้นักเรียนทุกเครื่องส่งเข้าชีตเดียวกัน ให้ครูนำ URL ไปวางในตัวแปร <code>GOOGLE_SCRIPT_URL</code> บรรทัดแรกของ <code>&lt;script&gt;</code> ในไฟล์ HTML ด้วยครับ</p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <h3 style="margin:0;color:var(--sky-d)">📊 ตารางประวัติการทำแบบทดสอบ (<span id="recCount">0</span> รายการ)</h3>
+            <button class="btn btn-r btn-sm" onclick="clearHistory()">🗑️ ล้างประวัติทั้งหมด</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="histTable">
+              <thead><tr>
+                <th>วันที่-เวลา</th><th>ชื่อ-นามสกุล</th><th>ห้อง</th><th>เลขที่</th>
+                <th>ประเภท</th><th>คะแนน</th><th>พัฒนาการ</th><th>คะแนนรายมาตรฐาน</th><th>ส่งชีต</th><th>คำตอบรายข้อ</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- PRINT AREA -->
+<div id="printArea" class="hidden wrap"></div>
+
+<script>
+// ==================== จุดตั้งค่าหลักสำหรับครู (แก้ไขตรงนี้ได้เลย) ====================
+const GOOGLE_SCRIPT_URL = ""; // <-- วางลิงก์ Web App จาก Google Apps Script (ลงท้ายด้วย /exec) ไว้ในเครื่องหมายคำพูดนี้
+const TEACHER_PIN = "1234"; // <-- เปลี่ยนรหัสผ่านหน้าครูได้ที่นี่
+let PARTIAL_CREDIT_MODE = "stepped_0_2_5"; // ตัวเลือก: "stepped_0_2_5" | "proportional" | "all_or_nothing"
+// ================================================================================
+
+const LS = {
+  user:'onet69_user',
+  read:'onet69_read_map',
+  hist:'onet69_history',
+  cfg:'onet69_settings',
+  gas:'onet69_gas_url',
+  snd:'onet69_sound'
+};
+
+// โครงสร้างผังการสร้างข้อสอบ (Test Blueprint) O-NET 2569 วิชาวิทยาศาสตร์ ป.6 ครบ 4 สาระ 9 มาตรฐาน 60 ตัวชี้วัด
+const STANDARDS = [
+  {id:'ว 1.1',strand:'สาระ 1 วิทยาศาสตร์ชีวภาพ',title:'สิ่งมีชีวิตกับสิ่งแวดล้อมและโซ่อาหาร',mcq:1,cmc:0,pts:5,inds:['ป.5/1','ป.5/2','ป.5/3'],
+   summary:['โครงสร้าง/ลักษณะที่เหมาะสมกับแหล่งที่อยู่ (การปรับตัว): เช่น ผักตบชวามีช่องอากาศในก้านใบช่วยลอยน้ำ, ต้นโกงกางป่าชายเลนมีรากค้ำจุนไม่ให้ล้ม, ปลามีครีบช่วยเคลื่อนที่ในน้ำ','ความสัมพันธ์สิ่งมีชีวิตกับสิ่งมีชีวิต และสิ่งไม่มีชีวิต: ด้านอาหาร ที่อยู่อาศัย หลบภัย เลี้ยงดูลูกอ่อน และใช้อากาศในการหายใจ','โซ่อาหาร: กินต่อกันเป็นทอด ๆ ระบุบทบาทผู้ผลิต (พืช) และผู้บริโภค (สัตว์)'],
+   tip:'หัวลูกศรในโซ่อาหารต้องชี้จาก "ผู้ถูกกิน → ผู้กิน" เสมอ เช่น ต้นข้าว → ตั๊กแตน → กบ (พลังงานถ่ายทอดไปทางลูกศร)'},
+  {id:'ว 1.2',strand:'สาระ 1 วิทยาศาสตร์ชีวภาพ',title:'หน้าที่ส่วนต่าง ๆ ของพืช และระบบย่อยอาหาร',mcq:1,cmc:1,pts:10,inds:['ป.4/1','ป.6/4'],
+   summary:['ส่วนต่าง ๆ ของพืชดอก: ราก (ดูดน้ำและธาตุอาหาร), ลำต้น (ลำเลียงน้ำ), ใบ (สร้างอาหารได้น้ำตาลแล้วเปลี่ยนเป็นแป้ง), ดอก (สืบพันธุ์ มีกลีบเลี้ยง กลีบดอก เกสรเพศผู้ เกสรเพศเมีย)','ระบบย่อยอาหาร: ปาก (ฟันบด ลิ้นคลุกเคล้า เอนไซม์ในน้ำลายย่อยแป้ง→น้ำตาล) → หลอดอาหาร (ลำเลียง) → กระเพาะอาหาร (กรด+เอนไซม์ย่อยโปรตีน)','ลำไส้เล็ก (เอนไซม์จากผนังลำไส้เล็กและตับอ่อนย่อยโปรตีน คาร์โบไฮเดรต ไขมัน และดูดซึมสารอาหาร น้ำ เกลือแร่ วิตามินเข้ากระแสเลือด)','ตับ (สร้างน้ำดีส่งลำไส้เล็กช่วยไขมันแตกตัว) • ลำไส้ใหญ่ (ดูดน้ำและเกลือแร่ เหลือกากอาหาร) • ทวารหนัก (กำจัดกากอาหาร)'],
+   table:[['อวัยวะ','หน้าที่หลัก'],['ปาก','ย่อยแป้งเป็นน้ำตาล (น้ำลาย)'],['กระเพาะอาหาร','ย่อยโปรตีน (กรด+เอนไซม์)'],['ตับ','สร้างน้ำดีทำให้ไขมันแตกตัว'],['ลำไส้เล็ก','ย่อยครบ 3 ชนิด + ดูดซึมสารอาหาร'],['ลำไส้ใหญ่','ดูดน้ำและเกลือแร่ (ไม่ย่อย)']],
+   tip:'ระวังข้อสอบลวง! "ตับ" ไม่ได้สร้างเอนไซม์ย่อย แต่สร้าง "น้ำดี" ช่วยไขมันแตกตัว และ "ลำไส้ใหญ่" ไม่มีการดูดซึมโปรตีน/ไขมัน'},
+  {id:'ว 1.3',strand:'สาระ 1 วิทยาศาสตร์ชีวภาพ',title:'การจำแนกสิ่งมีชีวิต และลักษณะทางพันธุกรรม',mcq:1,cmc:0,pts:5,inds:['ป.4/1','ป.4/2','ป.4/3','ป.4/4','ป.5/1'],
+   summary:['จำแนกสิ่งมีชีวิต 3 กลุ่ม: พืช (สร้างอาหารเองได้ เคลื่อนที่เองไม่ได้), สัตว์ (กินสิ่งอื่น เคลื่อนที่ได้), ไม่ใช่พืชและสัตว์ (เห็ด รา จุลินทรีย์)','จำแนกพืชใช้ "การมีดอก": พืชดอก vs พืชไม่มีดอก • จำแนกสัตว์ใช้ "การมีกระดูกสันหลัง": มี vs ไม่มี','สัตว์มีกระดูกสันหลัง 5 กลุ่ม: ปลา, สัตว์สะเทินน้ำสะเทินบก, สัตว์เลื้อยคลาน, นก, สัตว์เลี้ยงลูกด้วยนม','ลักษณะทางพันธุกรรมที่ถ่ายทอดจากพ่อแม่สู่ลูก: พืช (ใบ สี ดอก), สัตว์ (สีขน ลักษณะขน หู), มนุษย์ (เชิงผมหน้าผาก ลักยิ้ม หนังตา การห่อลิ้น ติ่งหู)'],
+   tip:'รอยแผลเป็น ความยาวผม ลายสัก หรือทักษะการว่ายน้ำ ไม่ใช่ลักษณะทางพันธุกรรม'},
+  {id:'ว 2.1',strand:'สาระ 2 วิทยาศาสตร์กายภาพ',title:'สมบัติวัสดุ สถานะสสาร การเปลี่ยนแปลง และการแยกสาร',mcq:3,cmc:1,pts:20,inds:['ป.4/1*','ป.4/3','ป.4/4','ป.5/1','ป.5/2','ป.5/3','ป.5/4','ป.6/1*'],
+   summary:['ป.4/1* สมบัติทางกายภาพของวัสดุ: ความแข็ง (ทนแรงขูดขีด), สภาพยืดหยุ่น (เปลี่ยนรูปแล้วคืนเดิมได้), การนำความร้อน (ร้อนเร็ว), การนำไฟฟ้า (ไฟผ่านได้)','ป.4/3–4/4 สสารมีมวลและต้องการที่อยู่: ของแข็ง (รูปร่าง/ปริมาตรคงที่), ของเหลว (ปริมาตรคงที่ รูปร่างตามภาชนะส่วนที่บรรจุ), แก๊ส (รูปร่าง/ปริมาตรตามภาชนะ)','ป.5/1 เปลี่ยนสถานะ (กายภาพ): หลอมเหลว, กลายเป็นไอ, ควบแน่น, แข็งตัว, ระเหิด (แข็ง→แก๊ส), ระเหิดกลับ (แก๊ส→แข็ง)','ป.5/2 ละลายในน้ำ: รวมเนื้อเดียวกันเรียกว่า "สารละลาย" • ป.5/3 เปลี่ยนแปลงทางเคมี: เกิดสารใหม่ (สี/กลิ่นเปลี่ยน ฟองแก๊ส ตะกอน อุณหภูมิเปลี่ยน)','ป.5/4 ผันกลับได้ (หลอมเหลว กลายเป็นไอ ละลาย) vs ผันกลับไม่ได้ (เผาไหม้ เกิดสนิม)','ป.6/1* แยกสารผสม: ของแข็ง+ของแข็งขนาดต่าง (หยิบออก/ร่อน), สารแม่เหล็ก (แม่เหล็กดึงดูด), ของแข็งไม่ละลายในของเหลว (รินออก/กรอง/ตกตะกอน)'],
+   tip:'มาตรฐานนี้ออกเยอะสุด (20 คะแนน)! *ป.4/1 และ ป.6/1 เป็นทั้งตัวชี้วัดต้องรู้และควรรู้ ควรเน้นการแยกแยะ "การละลาย = กายภาพ/ผันกลับได้" ต่างจาก "เกิดสนิม/เผาไหม้ = เคมี/ผันกลับไม่ได้"'},
+  {id:'ว 2.2',strand:'สาระ 2 วิทยาศาสตร์กายภาพ',title:'แรงโน้มถ่วง แรงลัพธ์ แรงเสียดทาน และแรงไฟฟ้า',mcq:3,cmc:0,pts:15,inds:['ป.4/1','ป.4/2','ป.4/3','ป.5/1','ป.5/2','ป.5/3','ป.5/4','ป.5/5','ป.6/1'],
+   summary:['แรงโน้มถ่วง: แรงไม่สัมผัส ทิศเข้าสู่ศูนย์กลางโลก ทำให้วัตถุตกลงพื้นและมีน้ำหนัก (วัดด้วยเครื่องชั่งสปริง)','มวล: ปริมาณเนื้อสสารทั้งหมด ยิ่งมวลมาก → น้ำหนักมาก และต้านการเปลี่ยนแปลงการเคลื่อนที่ (ขยับยากกว่า)','แรงลัพธ์: ผลรวมของแรงในแนวเดียวกัน (เขียนด้วยลูกศร: หัว=ทิศ, ความยาว=ขนาด) ถ้าอยู่นิ่ง แรงลัพธ์ = 0','แรงเสียดทาน: เกิดระหว่างผิวสัมผัส มีทิศ "ต้านการเคลื่อนที่" ทำให้วัตถุช้าลงหรือหยุดนิ่ง','แรงไฟฟ้า: เกิดจากวัตถุ 2 ชนิดผ่านการขัดถู (แรงไม่สัมผัส) ประจุมี + กับ - ชนิดเดียวกันผลักกัน ตรงข้ามกันดึงดูดกัน'],
+   tip:'ระวังสับสน: "มวล" = เนื้อสาร (ขยับยาก/ง่าย) ส่วน "น้ำหนัก" = แรงดึงดูดโลกที่กระทำต่อวัตถุ (วัดด้วยเครื่องชั่งสปริง)'},
+  {id:'ว 2.3',strand:'สาระ 2 วิทยาศาสตร์กายภาพ',title:'ตัวกลางแสง เสียง วงจรไฟฟ้า และเงามืด-เงามัว',mcq:2,cmc:0,pts:10,inds:['ป.4/1','ป.5/1','ป.5/2','ป.5/3','ป.6/1','ป.6/2','ป.6/3','ป.6/5','ป.6/7','ป.6/8'],
+   summary:['ตัวกลางแสง: โปร่งใส (เห็นชัด), โปร่งแสง (เห็นไม่ชัด), วัตถุทึบแสง (มองไม่เห็น)','เสียง: ต้องมีตัวกลาง (ของแข็ง ของเหลว อากาศ) • เสียงสูง-ต่ำ ขึ้นกับ "ความถี่การสั่น" • เสียงดัง-ค่อย ขึ้นกับ "พลังงานการสั่น" (หน่วยเดซิเบล)','วงจรไฟฟ้าอย่างง่าย: แหล่งกำเนิดไฟฟ้า + สายไฟฟ้า (ตัวนำ) + เครื่องใช้ไฟฟ้า • ต่อเซลล์แบบอนุกรม = บวกต่อลบ (เช่น ไฟฉาย)','ต่อหลอดไฟฟ้า: อนุกรม (ถอด 1 ดวง ที่เหลือดับหมด) vs ขนาน (ถอด 1 ดวง ที่เหลือยังสว่าง ใช้ในบ้าน)','เงา: วัตถุทึบแสงกั้นแสงทำให้เกิด "เงามืด" (ไม่มีแสงตกเลย) และ "เงามัว" (มีแสงบางส่วนตกลงฉาก)'],
+   tip:'จำคู่สั้น ๆ: สูง-ต่ำ = ความถี่ | ดัง-ค่อย = พลังงาน | ขนาน = ถอดดวงเดียวที่เหลือยังติด'},
+  {id:'ว 3.1',strand:'สาระ 3 วิทยาศาสตร์โลก และอวกาศ',title:'ดวงจันทร์ แผนที่ดาว และปรากฏการณ์อุปราคา',mcq:2,cmc:0,pts:10,inds:['ป.4/1','ป.5/2','ป.6/1'],
+   summary:['โลกหมุนรอบตัวเองตะวันตก→ตะวันออก (ทวนเข็มนาฬิกาเมื่อมองจากขั้วโลกเหนือ) ทำให้เห็นดวงจันทร์ขึ้นทางตะวันออก ตกทางตะวันตกซ้ำเป็นแบบรูป','แผนที่ดาว: ระบุมุมทิศและมุมเงยของกลุ่มดาวฤกษ์ (เรียงตัวตำแหน่งคงที่) ใช้มือประมาณมุมเงยเมื่อดูดาวจริงได้','สุริยุปราคา: ดวงอาทิตย์–ดวงจันทร์–โลก (ดวงจันทร์บังดวงอาทิตย์ เงาทอดมายังโลก: เต็มดวง/บางส่วน/วงแหวน)','จันทรุปราคา: ดวงอาทิตย์–โลก–ดวงจันทร์ (ดวงจันทร์เคลื่อนผ่านเงาโลก: เต็มดวง/บางส่วน)'],
+   tip:'จำง่าย: "สุริยุปราคา" ดวงจันทร์อยู่ตรงกลางบังดวงอาทิตย์ | "จันทรุปราคา" โลกอยู่ตรงกลางบังเงาใส่ดวงจันทร์'},
+  {id:'ว 3.2',strand:'สาระ 3 วิทยาศาสตร์โลก และอวกาศ',title:'น้ำ เมฆ หยาดน้ำฟ้า หิน ฟอสซิล ลม มรสุม ภัยพิบัติ และเรือนกระจก',mcq:3,cmc:0,pts:15,inds:['ป.5/1','ป.5/3','ป.5/4','ป.5/5','ป.6/1','ป.6/3','ป.6/4','ป.6/5','ป.6/6','ป.6/8','ป.6/9'],
+   summary:['แหล่งน้ำ: น้ำเค็ม ~97.5% • น้ำจืด ~2.5% (มาก→น้อย: ธารน้ำแข็ง/พืดน้ำแข็ง > น้ำใต้ดิน > ชั้นดินเยือกแข็งฯ > ทะเลสาบ > ความชื้นในดิน > บรรยากาศ > บึง > แม่น้ำ > สิ่งมีชีวิต)','วัฏจักรน้ำหมุนเวียนต่อเนื่อง • เมฆ (ละอองน้ำลอยสูง), หมอก (ลอยใกล้พื้น), น้ำค้าง (เกาะผิววัตถุใกล้พื้น), น้ำค้างแข็ง (ต่ำกว่าจุดเยือกแข็ง) อาศัยอนุภาคแกนกลาง','หยาดน้ำฟ้า: ฝน (ละอองน้ำรวมตัว), หิมะ (ไอน้ำระเหิดกลับเป็นผลึกน้ำแข็ง), ลูกเห็บ (หยดน้ำเป็นน้ำแข็งถูกพายุพัดวนซ้ำในเมฆฝนฟ้าคะนองใหญ่)','หิน 3 ประเภทและวัฏจักรหิน: อัคนี (แมกมาเย็นตัว), ตะกอน/หินชั้น (ทับถม+กดทับ+สารเชื่อมประสาน), แปร (ความร้อน ความดัน เคมี)','ซากดึกดำบรรพ์: บอกสภาพแวดล้อมอดีต (หอยน้ำจืด=เคยเป็นแหล่งน้ำจืด, พืช=เคยเป็นป่า), อายุหิน, วิวัฒนาการ','ลมบก (กลางคืน ชายฝั่ง→ทะเล), ลมทะเล (กลางวัน ทะเล→ชายฝั่ง) • มรสุมไทย: ตอ.เฉียงเหนือ (กลาง ต.ค.–ก.พ. = หนาว), ตต.เฉียงใต้ (กลาง พ.ค.–กลาง ต.ค. = ฝน), เปลี่ยนมรสุม (กลาง ก.พ.–กลาง พ.ค. = ร้อน)','ภัยธรรมชาติ/ธรณีพิบัติภัย: น้ำท่วม กัดเซาะชายฝั่ง ดินถล่ม แผ่นดินไหว สึนามิ (ติดตามข่าว เตรียมถุงยังชีพ ทำตามเจ้าหน้าที่)','ปรากฏการณ์เรือนกระจก: แก๊สเรือนกระจกกักเก็บและคายความร้อนบางส่วนกลับผิวโลกทำให้อุณหภูมิเหมาะสม แต่ถ้ารุนแรงเกินไปจะเปลี่ยนภูมิอากาศโลก จึงต้องช่วยลดกิจกรรมที่ปล่อยแก๊ส'],
+   tip:'จำลมชายฝั่ง: "บกออก-ทะเลเข้า" (ลมบกพัดออกจากฝั่งตอนกลางคืน / ลมทะเลพัดเข้าฝั่งตอนกลางวัน)'},
+  {id:'ว 4.2',strand:'สาระ 4 เทคโนโลยี',title:'เหตุผลเชิงตรรกะ การเขียนโปรแกรม และการค้นหาข้อมูล',mcq:2,cmc:0,pts:10,inds:['ป.4/1','ป.4/2','ป.4/4','ป.5/1','ป.5/2','ป.5/4','ป.6/1','ป.6/2','ป.6/3'],
+   summary:['เหตุผลเชิงตรรกะ: นำกฎเกณฑ์/เงื่อนไขมาพิจารณาแก้ปัญหา คาดการณ์ผลลัพธ์ (สถานะเริ่มต้นต่าง→ผลลัพธ์ต่าง) เช่น เกม OX, Sudoku, จัดลำดับงาน, ทายเลข 1–1,000,000 ใน 20 คำถาม','การออกแบบ/เขียนโปรแกรม: ใช้ storyboard, ข้อความ หรือผังงาน มีตัวแปร เงื่อนไข และการวนซ้ำ (เช่น Scratch, Logo)','การตรวจแก้ข้อผิดพลาด (ดีบัก): ตรวจสอบการทำงานทีละคำสั่ง แก้จุดที่ทำให้ผลลัพธ์ผิด','รวบรวม/ประมวลผล/นำเสนอข้อมูล: เปรียบเทียบ จัดกลุ่ม เรียงลำดับ หาผลรวม ใช้ซอฟต์แวร์หรือบริการออนไลน์','การค้นหาอินเทอร์เน็ตอย่างมีประสิทธิภาพ: ใช้แหล่งน่าเชื่อถือหลายแหล่งที่ข้อมูลสอดคล้องกัน ใช้เทคนิคขั้นสูง (ตัวดำเนินการ ชนิดไฟล์ รูปแบบข้อมูล) และสรุปเรียบเรียง'],
+   tip:'ข้อสอบแนวผังงาน/ตรรกะ ให้อ่าน "เงื่อนไข" และ "ค่าตั้งต้น" ทีละบรรทัด อย่าข้ามขั้น'}
+];
+
+// ข้อสอบ Pre-test (20 ข้อ: ปรนัย 18 + เลือกตอบเชิงซ้อน 2 = 100 คะแนน ตรงตามสัดส่วน Blueprint)
+const PRE_Q = [
+  {id:'pre_1',std:'ว 1.1',ind:'ป.5/3',type:'mcq',q:'จากโซ่อาหาร "ต้นข้าว → ตั๊กแตน → กบ → งู" ข้อใดระบุบทบาทของสิ่งมีชีวิตได้ถูกต้อง',opts:['ต้นข้าวเป็นผู้ผลิต และตั๊กแตนเป็นผู้บริโภค','ตั๊กแตนเป็นผู้ผลิต และกบเป็นผู้บริโภค','กบเป็นผู้ผลิต และงูเป็นผู้บริโภค','งูเป็นผู้ผลิต และต้นข้าวเป็นผู้บริโภค'],ans:0,exp:'ต้นข้าวสร้างอาหารเองได้จึงเป็น "ผู้ผลิต" ส่วนสัตว์ที่กินสิ่งมีชีวิตอื่นเป็นอาหารคือ "ผู้บริโภค"'},
+  {id:'pre_2',std:'ว 1.2',ind:'ป.4/1',type:'mcq',q:'ส่วนใดของพืชดอกที่ทำหน้าที่สร้างอาหาร โดยอาหารที่สร้างขึ้นคือน้ำตาลซึ่งจะเปลี่ยนเป็นแป้ง',opts:['ราก','ลำต้น','ใบ','ดอก'],ans:2,exp:'ใบทำหน้าที่สร้างอาหาร (น้ำตาลแล้วเปลี่ยนเป็นแป้ง) ส่วนรากดูดน้ำและธาตุอาหาร ลำต้นลำเลียงน้ำ และดอกทำหน้าที่สืบพันธุ์'},
+  {id:'pre_3',std:'ว 1.2',ind:'ป.6/4',type:'cmc',q:'พิจารณาข้อความเกี่ยวกับการทำงานของระบบย่อยอาหารในมนุษย์ แล้วเลือกคำตอบ "ใช่" หรือ "ไม่ใช่" ในแต่ละข้อย่อย',labels:['ใช่','ไม่ใช่'],sub:[
+    {t:'ในน้ำลายที่ปากมีเอนไซม์ช่วยย่อยแป้งให้เป็นน้ำตาล',a:0},
+    {t:'ภายในกระเพาะอาหารมีการย่อยไขมันเป็นหลักโดยน้ำดี',a:1},
+    {t:'ตับสร้างน้ำดีแล้วส่งมายังลำไส้เล็กช่วยให้ไขมันแตกตัว',a:0},
+    {t:'ลำไส้ใหญ่ทำหน้าที่ดูดซึมโปรตีนและไขมันเข้าสู่กระแสเลือด',a:1}
+  ],exp:'ข้อย่อย 1 ใช่ | ข้อย่อย 2 ไม่ใช่ (กระเพาะย่อยโปรตีนด้วยกรดและเอนไซม์) | ข้อย่อย 3 ใช่ | ข้อย่อย 4 ไม่ใช่ (ลำไส้ใหญ่ดูดน้ำและเกลือแร่ การดูดซึมสารอาหารเกิดที่ผนังลำไส้เล็ก)'},
+  {id:'pre_4',std:'ว 1.3',ind:'ป.4/4',type:'mcq',q:'สัตว์มีกระดูกสันหลังที่มีลักษณะเฉพาะคล้ายกบ จัดอยู่ในกลุ่มใด',opts:['กลุ่มปลา','กลุ่มสัตว์สะเทินน้ำสะเทินบก','กลุ่มสัตว์เลื้อยคลาน','กลุ่มสัตว์เลี้ยงลูกด้วยนม'],ans:1,exp:'กบจัดอยู่ในกลุ่มสัตว์สะเทินน้ำสะเทินบก ซึ่งแตกต่างจากกลุ่มปลา สัตว์เลื้อยคลาน นก และสัตว์เลี้ยงลูกด้วยนม'},
+  {id:'pre_5',std:'ว 2.1',ind:'ป.4/1*',type:'mcq',q:'ในการออกแบบด้ามจับกระทะเพื่อไม่ให้มือพองเวลาทำอาหาร ควรพิจารณาสมบัติทางกายภาพข้อใดเป็นสำคัญ',opts:['นำความร้อนได้ดีมาก','ไม่นำความร้อน (ร้อนช้า)','มีความแข็งน้อยที่สุด','นำไฟฟ้าได้ดี'],ans:1,exp:'ด้ามจับกระทะต้องใช้วัสดุที่ร้อนช้าหรือไม่นำความร้อน เพื่อป้องกันความร้อนส่งมาถึงมือผู้ใช้งาน'},
+  {id:'pre_6',std:'ว 2.1',ind:'ป.5/1',type:'mcq',q:'สสารบางชนิดสามารถเปลี่ยนสถานะจากของแข็งเป็นแก๊สโดยไม่ผ่านการเป็นของเหลว เรียกการเปลี่ยนแปลงนี้ว่าอะไร',opts:['การหลอมเหลว','การระเหิด','การควบแน่น','การระเหิดกลับ'],ans:1,exp:'การระเหิด คือ ของแข็ง→แก๊สโดยไม่ผ่านของเหลว ส่วนแก๊ส→ของแข็งคือการระเหิดกลับ'},
+  {id:'pre_7',std:'ว 2.1',ind:'ป.6/1*',type:'mcq',q:'ถ้ามีของผสมระหว่าง "ผงตะไบเหล็ก + ทรายละเอียด + เมล็ดถั่วเขียว" ควรเลือกวิธีใดแยกสารทั้ง 3 ชนิดออกจากกันได้ครบถ้วน',opts:['ใช้แม่เหล็กดึงดูดผงเหล็ก แล้วร่อนแยกทรายกับเมล็ดถั่วเขียว','กรองผ่านผ้าขาวบางอย่างเดียว','รินออกอย่างเดียว','ตกตะกอนอย่างเดียว'],ans:0,exp:'ผงตะไบเหล็กเป็นสารแม่เหล็กจึงใช้แม่เหล็กดึงออกก่อน จากนั้นทรายและเมล็ดถั่วเขียวเป็นของแข็งขนาดต่างกันจึงใช้การร่อนแยกได้'},
+  {id:'pre_8',std:'ว 2.1',ind:'ป.5/3,ป.5/4',type:'cmc',q:'พิจารณาการเปลี่ยนแปลงของสารต่อไปนี้ แล้วเลือก "ใช่" หรือ "ไม่ใช่" ในแต่ละข้อย่อย',labels:['ใช่','ไม่ใช่'],sub:[
+    {t:'น้ำแข็งหลอมเหลวเป็นน้ำ จัดเป็นการเปลี่ยนแปลงที่ผันกลับได้',a:0},
+    {t:'การเผาไหม้กระดาษจนเป็นเถ้า จัดเป็นการเปลี่ยนแปลงที่ผันกลับได้',a:1},
+    {t:'การเกิดสนิมบนเหล็ก จัดเป็นการเปลี่ยนแปลงทางเคมี',a:0},
+    {t:'การละลายเกลือในน้ำจนเป็นเนื้อเดียวกัน จัดเป็นการเปลี่ยนแปลงทางเคมี',a:1}
+  ],exp:'ข้อย่อย 1 ใช่ | ข้อย่อย 2 ไม่ใช่ (เผาไหม้ผันกลับไม่ได้) | ข้อย่อย 3 ใช่ | ข้อย่อย 4 ไม่ใช่ (การละลายเป็นกายภาพและผันกลับได้)'},
+  {id:'pre_9',std:'ว 2.2',ind:'ป.4/3',type:'mcq',q:'กล่อง A มีมวล 2 กิโลกรัม และกล่อง B มีมวล 10 กิโลกรัม วางบนพื้นผิวแบบเดียวกัน หากออกแรงผลักเท่ากัน ข้อใดถูกต้อง',opts:['กล่อง B เปลี่ยนแปลงการเคลื่อนที่ได้ยากกว่าเพราะมีมวลมากกว่า','กล่อง A เปลี่ยนแปลงการเคลื่อนที่ได้ยากกว่าเพราะมีมวลน้อยกว่า','ทั้งสองกล่องเคลื่อนที่เปลี่ยนไปเท่ากันพอดี','มวลไม่มีผลต่อการเปลี่ยนแปลงการเคลื่อนที่'],ans:0,exp:'มวลคือปริมาณเนื้อสสารและหมายถึงการต้านการเปลี่ยนแปลงการเคลื่อนที่ วัตถุมวลมากจึงเปลี่ยนแปลงการเคลื่อนที่ได้ยากกว่า'},
+  {id:'pre_10',std:'ว 2.2',ind:'ป.5/1,ป.5/2',type:'mcq',q:'นักเรียนออกแรงดึงโต๊ะที่อยู่นิ่งไปทางซ้าย 15 นิวตัน หากต้องการให้โต๊ะยังคงอยู่นิ่ง แรงอีกด้านหนึ่งต้องมีขนาดและทิศทางใด',opts:['10 นิวตัน ไปทางขวา','15 นิวตัน ไปทางขวา','15 นิวตัน ไปทางซ้าย','30 นิวตัน ไปทางขวา'],ans:1,exp:'วัตถุที่อยู่นิ่งจะมีแรงลัพธ์เท่ากับ 0 ดังนั้นแรงฝั่งตรงข้ามต้องมีขนาดเท่ากันคือ 15 นิวตัน แต่มีทิศตรงข้าม (ไปทางขวา)'},
+  {id:'pre_11',std:'ว 2.2',ind:'ป.6/1',type:'mcq',q:'เมื่อนำวัตถุ 2 ชิ้นที่ผ่านการขัดถูจนเกิดประจุไฟฟ้าชนิดเดียวกันเข้ามาใกล้กัน จะเกิดผลอย่างไร',opts:['ดึงดูดเข้าหากัน','ผลักออกจากกัน','ไม่เกิดแรงใด ๆ ต่อกัน','เปลี่ยนมวลทันที'],ans:1,exp:'แรงไฟฟ้าเป็นแรงไม่สัมผัส ประจุไฟฟ้าชนิดเดียวกันจะผลักกัน ส่วนประจุตรงข้ามกันจะดึงดูดกัน'},
+  {id:'pre_12',std:'ว 2.3',ind:'ป.5/2,ป.5/3',type:'mcq',q:'ข้อใดจับคู่ปัจจัยที่ทำให้เกิด "เสียงสูง" และ "เสียงดัง" ได้ถูกต้อง',opts:['ความถี่การสั่นต่ำ และพลังงานการสั่นน้อย','ความถี่การสั่นสูง และพลังงานการสั่นมาก','ความถี่การสั่นสูง และพลังงานการสั่นน้อย','ความถี่การสั่นต่ำ และพลังงานการสั่นมาก'],ans:1,exp:'ระดับเสียงสูง-ต่ำขึ้นกับความถี่การสั่น (สูง=เสียงสูง) ส่วนดัง-ค่อยขึ้นกับพลังงานการสั่น (มาก=เสียงดัง)'},
+  {id:'pre_13',std:'ว 2.3',ind:'ป.6/5',type:'mcq',q:'ในบ้านเรือนมีการต่อหลอดไฟฟ้าหลายดวงแบบขนาน หากถอดหลอดไฟฟ้าดวงที่ 1 ออก หลอดไฟฟ้าดวงอื่นที่เหลือจะเป็นอย่างไร',opts:['ดับทั้งหมดทุกดวง','ยังสว่างได้ตามปกติ','สว่างกะพริบแล้วดับ','สายไฟฟ้าขาดทันที'],ans:1,exp:'การต่อหลอดไฟฟ้าแบบขนาน เมื่อถอดหลอดใดดวงหนึ่งออก หลอดไฟฟ้าที่เหลือก็ยังสว่างได้ จึงนิยมใช้ในบ้าน'},
+  {id:'pre_14',std:'ว 3.1',ind:'ป.4/1',type:'mcq',q:'เหตุใดคนบนโลกจึงมองเห็นดวงจันทร์ปรากฏขึ้นทางทิศตะวันออกและตกทางทิศตะวันตก',opts:['ดวงอาทิตย์หมุนรอบดวงจันทร์จากตะวันออกไปตะวันตก','โลกหมุนรอบตัวเองจากทิศตะวันตกไปทิศตะวันออก','ดวงจันทร์หยุดนิ่งและโลกเคลื่อนที่ตรงไปข้างหน้า','แรงลมในชั้นบรรยากาศผลักดวงจันทร์'],ans:1,exp:'โลกหมุนรอบตัวเองจากตะวันตกไปตะวันออก (ทวนเข็มนาฬิกาเมื่อมองจากขั้วโลกเหนือ) จึงเห็นดวงจันทร์ขึ้นตะวันออกและตกตะวันตก'},
+  {id:'pre_15',std:'ว 3.1',ind:'ป.6/1',type:'mcq',q:'การเรียงตัวในแนวเส้นตรงใดที่ทำให้เกิดปรากฏการณ์ "สุริยุปราคา"',opts:['ดวงอาทิตย์ – โลก – ดวงจันทร์','ดวงอาทิตย์ – ดวงจันทร์ – โลก','โลก – ดวงอาทิตย์ – ดวงจันทร์','ดวงจันทร์ – โลก – ดาวศุกร์'],ans:1,exp:'สุริยุปราคาเกิดเมื่อดวงจันทร์อยู่ระหว่างดวงอาทิตย์กับโลก ดวงจันทร์บังดวงอาทิตย์และทอดเงามายังโลก'},
+  {id:'pre_16',std:'ว 3.2',ind:'ป.5/4',type:'mcq',q:'ข้อใดอธิบายความแตกต่างระหว่าง "หมอก" กับ "น้ำค้าง" ได้ถูกต้อง',opts:['หมอกเป็นละอองน้ำเกาะกลุ่มใกล้พื้นดิน แต่น้ำค้างเกาะอยู่บนพื้นผิววัตถุใกล้พื้นดิน','หมอกเกิดที่ระดับสูงมาก แต่น้ำค้างเป็นก้อนน้ำแข็ง','หมอกมีอุณหภูมิต่ำกว่าจุดเยือกแข็งเสมอ','หมอกและน้ำค้างคือหิมะที่ละลายไม่หมด'],ans:0,exp:'เมฆ=ละอองน้ำสูงจากพื้น หมอก=ละอองน้ำใกล้พื้นดิน น้ำค้าง=ไอน้ำควบแน่นเกาะบนผิววัตถุใกล้พื้นดิน'},
+  {id:'pre_17',std:'ว 3.2',ind:'ป.6/3',type:'mcq',q:'นักธรณีวิทยาพบซากดึกดำบรรพ์ของ "หอยน้ำจืด" อยู่ในชั้นหินแห่งหนึ่ง สภาพแวดล้อมบริเวณนั้นในอดีตน่าจะเป็นอย่างไร',opts:['เคยเป็นทะเลทรายแห้งแล้ง','เคยเป็นแหล่งน้ำจืดมาก่อน','เคยเป็นปล่องภูเขาไฟ','เคยเป็นขั้วโลกที่มีแต่หิมะ'],ans:1,exp:'ซากดึกดำบรรพ์ช่วยคาดคะเนสภาพแวดล้อมในอดีตได้ หากพบหอยน้ำจืด แสดงว่าเคยเป็นแหล่งน้ำจืดมาก่อน'},
+  {id:'pre_18',std:'ว 3.2',ind:'ป.6/4',type:'mcq',q:'ในเวลากลางวันบริเวณชายฝั่ง ลมพัดจากทะเลเข้าสู่ชายฝั่ง (ลมทะเล) เกิดจากสาเหตุใด',opts:['อากาศเคลื่อนที่จากบริเวณอุณหภูมิต่ำ (เหนือทะเล) ไปยังอุณหภูมิสูง (เหนือพื้นดิน)','อากาศเคลื่อนที่จากพื้นดินที่ร้อนกว่าไปทะเล','น้ำทะเลเย็นช้ากว่าพื้นดินในเวลากลางวัน','ดวงจันทร์ดึงดูดมวลอากาศเข้าสู่ฝั่ง'],ans:0,exp:'กลางวันพื้นดินร้อนเร็วกว่าพื้นน้ำ อากาศเหนือทะเลอุณหภูมิต่ำกว่าจึงเคลื่อนที่เข้าสู่ชายฝั่งเป็นลมทะเล'},
+  {id:'pre_19',std:'ว 4.2',ind:'ป.5/2,ป.6/1',type:'mcq',q:'โปรแกรมตรวจสอบผลสอบมีเงื่อนไขว่า "ถ้าคะแนนตั้งแต่ 50 ขึ้นไป แสดงคำว่า ผ่าน มิฉะนั้นแสดงคำว่า ทบทวน" หากกรอกคะแนน 49 ผลลัพธ์จะเป็นอย่างไร',opts:['ผ่าน','ทบทวน','ไม่แสดงผลใด ๆ','แสดงทั้งสองคำ'],ans:1,exp:'49 ไม่เข้าเงื่อนไข "ตั้งแต่ 50 ขึ้นไป" จึงทำงานตามส่วนมิฉะนั้นและแสดงคำว่า "ทบทวน"'},
+  {id:'pre_20',std:'ว 4.2',ind:'ป.6/3',type:'mcq',q:'หากต้องการค้นหาข้อมูลรายงานเรื่อง "วัฏจักรน้ำ" บนอินเทอร์เน็ตอย่างมีประสิทธิภาพและน่าเชื่อถือ ควรทำอย่างไร',opts:['คัดลอกคำตอบจากเว็บไซต์แรกที่เห็นทันที','ระบุชนิดไฟล์ที่ต้องการและตรวจความสอดคล้องของข้อมูลจากหลายแหล่งที่น่าเชื่อถือ','พิมพ์คำค้นหาที่ไม่เกี่ยวข้องเพื่อให้ได้ผลเยอะที่สุด','เชื่อเฉพาะข้อความที่มีสีสันสวยงาม'],ans:1,exp:'การค้นหาอย่างมีประสิทธิภาพควรใช้เทคนิคขั้นสูง (เช่น ระบุชนิดไฟล์/ตัวดำเนินการ) และตรวจข้อมูลจากแหล่งน่าเชื่อถือหลายแหล่งที่สอดคล้องกัน'}
+];
+
+// ข้อสอบ Post-test คู่ขนาน (20 ข้อ: ปรนัย 18 + เลือกตอบเชิงซ้อน 2 = 100 คะแนน ตรงตามสัดส่วน Blueprint)
+const POST_Q = [
+  {id:'post_1',std:'ว 1.1',ind:'ป.5/1',type:'mcq',q:'ต้นโกงกางที่ขึ้นอยู่ในป่าชายเลนมีรากค้ำจุน และผักตบชวามีช่องอากาศในก้านใบ ลักษณะเหล่านี้เกิดขึ้นเพื่ออะไร',opts:['เป็นผลจากการปรับตัวให้เหมาะสมกับการดำรงชีวิตในแหล่งที่อยู่','ทำให้พืชหยุดการสร้างอาหาร','ทำให้พืชเคลื่อนที่เดินบนบกได้','ป้องกันไม่ให้แสงแดดส่องถึงใบ'],ans:0,exp:'โครงสร้างและลักษณะเฉพาะของพืชและสัตว์เป็นผลจากการปรับตัวเพื่อดำรงชีวิตและอยู่รอดในแต่ละแหล่งที่อยู่'},
+  {id:'post_2',std:'ว 1.2',ind:'ป.4/1',type:'mcq',q:'ข้อใดระบุหน้าที่ของส่วนต่าง ๆ ของพืชดอกได้ถูกต้อง',opts:['รากดูดน้ำและธาตุอาหาร และลำต้นลำเลียงน้ำไปยังส่วนต่าง ๆ','รากทำหน้าที่สืบพันธุ์ และดอกทำหน้าที่ดูดน้ำ','ลำต้นสร้างน้ำตาล และใบทำหน้าที่ยึดเกาะดิน','ดอกลำเลียงธาตุอาหารแทนราก'],ans:0,exp:'รากดูดน้ำและธาตุอาหาร ลำต้นลำเลียงน้ำต่อไปยังส่วนต่าง ๆ ใบสร้างอาหาร และดอกทำหน้าที่สืบพันธุ์'},
+  {id:'post_3',std:'ว 1.2',ind:'ป.6/4',type:'cmc',q:'พิจารณาข้อความเกี่ยวกับการย่อยอาหารและการดูดซึมสารอาหาร แล้วเลือก "ใช่" หรือ "ไม่ใช่" ในแต่ละข้อย่อย',labels:['ใช่','ไม่ใช่'],sub:[
+    {t:'หลอดอาหารทำหน้าที่สร้างเอนไซม์ย่อยโปรตีนหลักของร่างกาย',a:1},
+    {t:'ตับอ่อนสร้างเอนไซม์ส่งไปยังลำไส้เล็กเพื่อช่วยย่อยสารอาหาร',a:0},
+    {t:'ผนังลำไส้เล็กดูดซึมสารอาหารที่ย่อยแล้ว รวมถึงน้ำ เกลือแร่ และวิตามินเข้ากระแสเลือด',a:0},
+    {t:'อาหารที่ย่อยไม่ได้เป็นกากอาหารจะถูกกำจัดออกทางทวารหนัก',a:0}
+  ],exp:'ข้อย่อย 1 ไม่ใช่ (หลอดอาหารแค่ลำเลียงอาหารจากปากไปกระเพาะ) | ข้อย่อย 2, 3, 4 ใช่ทั้งหมด'},
+  {id:'post_4',std:'ว 1.3',ind:'ป.5/1',type:'mcq',q:'ข้อใดจัดเป็น "ลักษณะทางพันธุกรรม" ในมนุษย์ที่ถ่ายทอดจากพ่อแม่สู่ลูกได้',opts:['การมีลักยิ้มและลักษณะติ่งหู','รอยแผลเป็นจากการหกล้ม','ความยาวของเส้นผมที่ตัดแต่ง','ความชำนาญในการขี่จักรยาน'],ans:0,exp:'ลักษณะทางพันธุกรรมของมนุษย์ตามหลักสูตร เช่น เชิงผมที่หน้าผาก ลักยิ้ม ลักษณะหนังตา การห่อลิ้น และติ่งหู'},
+  {id:'post_5',std:'ว 2.1',ind:'ป.4/3',type:'mcq',q:'สสารชนิดหนึ่งมี "ปริมาตรคงที่ แต่มีรูปร่างเปลี่ยนไปตามภาชนะเฉพาะส่วนที่บรรจุ" สสารนี้มีสถานะใด',opts:['ของแข็ง','ของเหลว','แก๊ส','ไม่สามารถระบุได้'],ans:1,exp:'ของแข็ง=รูปร่าง/ปริมาตรคงที่ | ของเหลว=ปริมาตรคงที่ รูปร่างตามภาชนะเฉพาะส่วนที่บรรจุ | แก๊ส=เปลี่ยนทั้งคู่ตามภาชนะ'},
+  {id:'post_6',std:'ว 2.1',ind:'ป.5/1',type:'mcq',q:'เมื่อลดความร้อนของไอน้ำในอากาศจนเปลี่ยนสถานะเป็นหยดน้ำเกาะข้างแก้วน้ำเย็น กระบวนการนี้เรียกว่าอะไร',opts:['การหลอมเหลว','การกลายเป็นไอ','การควบแน่น','การระเหิด'],ans:2,exp:'แก๊ส (ไอน้ำ) ลดความร้อนแล้วเปลี่ยนสถานะเป็นของเหลว (หยดน้ำ) เรียกว่า การควบแน่น'},
+  {id:'post_7',std:'ว 2.1',ind:'ป.6/1*',type:'mcq',q:'หากต้องการแยกเศษทราย (ของแข็งไม่ละลายน้ำ) ออกจากน้ำให้ได้น้ำที่ใสขึ้น วิธีใดเหมาะสมที่สุด',opts:['การใช้แม่เหล็กดึงดูด','การกรอง','การหยิบออกทีละเม็ด','การตากลมให้แข็งตัว'],ans:1,exp:'ของแข็งที่ไม่ละลายในของเหลวสามารถแยกได้ด้วยการรินออก การกรอง หรือการตกตะกอน'},
+  {id:'post_8',std:'ว 2.1',ind:'ป.4/1*,ป.4/3',type:'cmc',q:'พิจารณาข้อความเกี่ยวกับสมบัติของวัสดุและสสาร แล้วเลือก "ใช่" หรือ "ไม่ใช่" ในแต่ละข้อย่อย',labels:['ใช่','ไม่ใช่'],sub:[
+    {t:'วัสดุที่มีความแข็งมากจะทนต่อแรงขูดขีดได้ดี',a:0},
+    {t:'วัสดุที่มีสภาพยืดหยุ่นจะเปลี่ยนรูปเมื่อมีแรงกระทำและกลับคืนสภาพเดิมได้',a:0},
+    {t:'วัสดุที่นำไฟฟ้าได้จะไม่ยอมให้กระแสไฟฟ้าไหลผ่าน',a:1},
+    {t:'แก๊สมีปริมาตรและรูปร่างคงที่ไม่เปลี่ยนแปลงตามภาชนะที่บรรจุ',a:1}
+  ],exp:'ข้อย่อย 1 ใช่ | ข้อย่อย 2 ใช่ | ข้อย่อย 3 ไม่ใช่ (นำไฟฟ้า=ยอมให้กระแสไฟฟ้าผ่านได้) | ข้อย่อย 4 ไม่ใช่ (แก๊สเปลี่ยนทั้งรูปร่างและปริมาตรตามภาชนะ)'},
+  {id:'post_9',std:'ว 2.2',ind:'ป.4/1,ป.4/2',type:'mcq',q:'ข้อใดกล่าวถูกต้องเกี่ยวกับแรงโน้มถ่วงของโลกและการวัดน้ำหนัก',opts:['เป็นแรงสัมผัส มีทิศพุ่งออกจากโลก','เป็นแรงไม่สัมผัส มีทิศเข้าสู่ศูนย์กลางโลก วัดน้ำหนักด้วยเครื่องชั่งสปริง','วัตถุมวลน้อยจะมีน้ำหนักมากกว่าวัตถุมวลมาก','วัดน้ำหนักวัตถุด้วยเทอร์มอมิเตอร์'],ans:1,exp:'แรงโน้มถ่วงเป็นแรงไม่สัมผัสมีทิศเข้าสู่ศูนย์กลางโลก ทำให้วัตถุมีน้ำหนักซึ่งวัดได้ด้วยเครื่องชั่งสปริง'},
+  {id:'post_10',std:'ว 2.2',ind:'ป.5/4',type:'mcq',q:'เมื่อลูกบอลกลิ้งไปบนพื้นหญ้าแล้วค่อย ๆ ช้าลงจนหยุดนิ่ง เป็นผลมาจากแรงใด',opts:['แรงเสียดทานระหว่างผิวสัมผัสที่ต้านการเคลื่อนที่','แรงไฟฟ้าจากสนามหญ้า','แรงดึงดูดระหว่างก้อนเมฆ','แรงลัพธ์ที่ผลักให้ลูกบอลเร็วขึ้น'],ans:0,exp:'แรงเสียดทานเกิดระหว่างผิวสัมผัส เพื่อต้านการเคลื่อนที่ ทำให้วัตถุที่กำลังเคลื่อนที่ช้าลงหรือหยุดนิ่ง'},
+  {id:'post_11',std:'ว 2.2',ind:'ป.5/1,ป.5/3',type:'mcq',q:'ออกแรงดึงกล่องใบหนึ่งไปทางขวา 20 นิวตัน และมีเพื่อนอีกคนดึงไปทางซ้าย 12 นิวตัน ในแนวเดียวกัน แรงลัพธ์เป็นเท่าใดและทิศทางใด',opts:['8 นิวตัน ไปทางขวา','8 นิวตัน ไปทางซ้าย','32 นิวตัน ไปทางขวา','0 นิวตัน'],ans:0,exp:'แรง 2 แรงทิศตรงข้ามนำขนาดมาลบกัน: 20 - 12 = 8 นิวตัน และมีทิศตามแรงที่มากกว่าคือไปทางขวา'},
+  {id:'post_12',std:'ว 2.3',ind:'ป.4/1,ป.6/7',type:'mcq',q:'เมื่อนำ "วัตถุทึบแสง" มากั้นแสง จะทำให้เกิดผลอย่างไร',opts:['มองเห็นสิ่งหลังวัตถุได้ชัดเจนที่สุด','มองไม่เห็นสิ่งนั้น และเกิดเงามืดบริเวณที่ไม่มีแสงตกบนฉากเลย','มองเห็นสิ่งนั้นแบบมัว ๆ และไม่เกิดเงา','ทำให้หลอดไฟสว่างขึ้น 2 เท่า'],ans:1,exp:'วัตถุทึบแสงทำให้มองไม่เห็นสิ่งต่าง ๆ ด้านหลัง และเกิดเงาบนฉาก โดยเงามืดคือบริเวณไม่มีแสงตกเลย'},
+  {id:'post_13',std:'ว 2.3',ind:'ป.6/3',type:'mcq',q:'การต่อเซลล์ไฟฟ้า (ถ่านไฟฉาย) 2 ก้อนในกระบอกไฟฉายแบบอนุกรม ต้องต่ออย่างไร',opts:['นำขั้วบวกของก้อนหนึ่งต่อกับขั้วลบของอีกก้อนหนึ่ง','นำขั้วบวกชนขั้วบวก','นำขั้วลบชนขั้วลบ','ถอดออกไม่ให้แตะกัน'],ans:0,exp:'การต่อเซลล์ไฟฟ้าแบบอนุกรมคือต่อเรียงกันโดยนำขั้วบวกของเซลล์หนึ่งต่อกับขั้วลบของอีกเซลล์หนึ่ง'},
+  {id:'post_14',std:'ว 3.1',ind:'ป.5/2',type:'mcq',q:'การใช้แผนที่ดาวเพื่อสังเกตตำแหน่งกลุ่มดาวฤกษ์บนท้องฟ้า แผนที่ดาวระบุค่าใดและใช้สิ่งใดประมาณมุมเงย',opts:['ระบุมุมทิศและมุมเงย โดยใช้มือประมาณค่ามุมเงยได้','ระบุความเร็วลมและอุณหภูมิดาว','ระบุระยะห่างด้วยไม้บรรทัด','ระบุเฉพาะวันข้างขึ้นข้างแรม'],ans:0,exp:'แผนที่ดาวใช้ระบุมุมทิศและมุมเงยของกลุ่มดาวฤกษ์ และผู้สังเกตสามารถใช้มือประมาณค่ามุมเงยบนท้องฟ้าจริงได้'},
+  {id:'post_15',std:'ว 3.1',ind:'ป.6/1',type:'mcq',q:'ปรากฏการณ์ "จันทรุปราคา" เกิดขึ้นได้อย่างไร',opts:['ดวงจันทร์เคลื่อนที่ผ่านเงาของโลก เมื่อโลกอยู่ระหว่างดวงอาทิตย์กับดวงจันทร์','ดวงจันทร์อยู่ระหว่างดวงอาทิตย์กับโลกแล้วบังดวงอาทิตย์','ดาวอังคารเคลื่อนที่ผ่านหน้าดวงอาทิตย์','ดวงจันทร์สะท้อนแสงจากดาวศุกร์'],ans:0,exp:'จันทรุปราคาเกิดเมื่อดวงอาทิตย์ โลก และดวงจันทร์อยู่ในแนวเส้นตรงเดียวกัน และดวงจันทร์เคลื่อนที่ผ่านเงาของโลก'},
+  {id:'post_16',std:'ว 3.2',ind:'ป.5/1',type:'mcq',q:'สัดส่วนปริมาณน้ำทั้งหมดบนโลกข้อใดถูกต้อง และแหล่งน้ำจืดที่มีปริมาณมากที่สุดคือข้อใด',opts:['น้ำเค็ม ~97.5% น้ำจืด ~2.5% และน้ำจืดมากสุดอยู่ที่ธารน้ำแข็งและพืดน้ำแข็ง','น้ำเค็ม ~2.5% น้ำจืด ~97.5% และมากสุดอยู่ที่แม่น้ำ','น้ำเค็ม ~50% น้ำจืด ~50% และมากสุดอยู่ที่บึง','น้ำจืดทั้งหมดอยู่ในแม่น้ำและลำคลอง'],ans:0,exp:'โลกมีน้ำเค็มประมาณร้อยละ 97.5 และน้ำจืดประมาณร้อยละ 2.5 โดยน้ำจืดมากที่สุดอยู่ที่ธารน้ำแข็งและพืดน้ำแข็ง'},
+  {id:'post_17',std:'ว 3.2',ind:'ป.6/5',type:'mcq',q:'มรสุมใดที่พัดผ่านประเทศไทยช่วงประมาณกลางเดือนตุลาคมถึงเดือนกุมภาพันธ์ และทำให้เกิดฤดูใด',opts:['มรสุมตะวันตกเฉียงใต้ ทำให้เกิดฤดูฝน','มรสุมตะวันออกเฉียงเหนือ ทำให้เกิดฤดูหนาว','มรสุมตะวันออกเฉียงใต้ ทำให้เกิดฤดูร้อน','ลมบก ทำให้เกิดฤดูหนาว'],ans:1,exp:'มรสุมตะวันออกเฉียงเหนือ (กลาง ต.ค.–ก.พ.) ทำให้เกิดฤดูหนาว ส่วนมรสุมตะวันตกเฉียงใต้ (กลาง พ.ค.–กลาง ต.ค.) ทำให้เกิดฤดูฝน'},
+  {id:'post_18',std:'ว 3.2',ind:'ป.6/8,ป.6/9',type:'mcq',q:'ข้อใดอธิบาย "ปรากฏการณ์เรือนกระจก" ได้ถูกต้องที่สุด',opts:['แก๊สเรือนกระจกกักเก็บและคายความร้อนบางส่วนกลับสู่ผิวโลกทำให้อุณหภูมิเหมาะสม แต่ถ้ารุนแรงมากขึ้นจะกระทบภูมิอากาศโลก','ทำให้โลกไม่มีอากาศหายใจทันที','เป็นปรากฏการณ์ที่ทำให้ฝนไม่ตกเลยทั้งปี','เกิดจากดวงจันทร์โคจรเข้าใกล้โลก'],ans:0,exp:'ปรากฏการณ์เรือนกระจกช่วยรักษาอุณหภูมิโลกให้เหมาะต่อการดำรงชีวิต แต่ถ้าเกิดรุนแรงขึ้นจะทำให้ภูมิอากาศเปลี่ยนแปลง'},
+  {id:'post_19',std:'ว 4.2',ind:'ป.4/2,ป.6/2',type:'mcq',q:'เมื่อเขียนโปรแกรมอย่างง่ายแล้วพบว่าผลลัพธ์ไม่ถูกต้อง (มีข้อผิดพลาด) ควรทำอย่างไรจึงเหมาะสมที่สุด',opts:['ตรวจสอบการทำงานทีละคำสั่ง แล้วแก้ไขจุดที่ทำให้ผลลัพธ์ผิด','ปิดคอมพิวเตอร์และเลิกทำทันที','ลบโปรแกรมทิ้งทั้งหมดโดยไม่ตรวจสาเหตุ','กดรันซ้ำไปเรื่อย ๆ โดยไม่แก้อะไร'],ans:0,exp:'หากโปรแกรมมีข้อผิดพลาดให้ตรวจสอบการทำงานทีละคำสั่ง เมื่อพบจุดที่ทำให้ผลลัพธ์ไม่ถูกต้องให้แก้ไขจนกว่าจะถูกต้อง'},
+  {id:'post_20',std:'ว 4.2',ind:'ป.4/1,ป.5/1',type:'mcq',q:'ใช้เหตุผลเชิงตรรกะพิจารณาเงื่อนไข: "บีมตื่นนอนก่อนนนท์ และฟ้าตื่นนอนหลังนนท์" อยากทราบว่าใครตื่นนอนเป็นคนแรก',opts:['บีม','นนท์','ฟ้า','บีมและฟ้าตื่นพร้อมกัน'],ans:0,exp:'จากเงื่อนไขเรียงลำดับจากตื่นก่อนไปหลังได้เป็น บีม → นนท์ → ฟ้า ดังนั้นบีมตื่นนอนเป็นคนแรก'}
+];
+
+// ==================== STATE ====================
+let user = null;
+let soundOn = true;
+let settings = { allowPreReview: false, partialMode: PARTIAL_CREDIT_MODE };
+let quiz = null; // {mode, std, title, qs, ans:{}, idx, startedAt, timerId, leftSec}
+let teacherUnlocked = false;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const getLS = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const userKey = u => `${u.name}|${u.room}|${u.no}`;
+const activeGasUrl = () => {
+  try { return (localStorage.getItem(LS.gas) || GOOGLE_SCRIPT_URL || '').trim(); }
+  catch { return (GOOGLE_SCRIPT_URL || '').trim(); }
+};
+
+function beep(type){
+  if(!soundOn) return;
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    const f = type==='ok'?587:type==='bad'?240:type==='win'?784:440;
+    o.frequency.value = f; o.type = 'sine';
+    g.gain.setValueAtTime(.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + (type==='win'?.45:.18));
+    o.start(); o.stop(ctx.currentTime + (type==='win'?.45:.18));
+  }catch{}
+}
+function toast(msg){
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+function confetti(){
+  const cols = ['#38bdf8','#34d399','#fde047','#fb7185','#a78bfa'];
+  for(let i=0;i<26;i++){
+    const c = document.createElement('div'); c.className = 'conf';
+    c.style.left = (Math.random()*100)+'vw';
+    c.style.background = cols[i%cols.length];
+    c.style.animationDelay = (Math.random()*.5)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2600);
+  }
 }
 
-// รับข้อมูลที่ส่งมาจากไฟล์ HTML
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  try {
-    // รอคิวสูงสุด 10 วินาที ป้องกันข้อมูลชนกันเมื่อนักเรียนกดส่งพร้อมกัน
-    lock.waitLock(10000);
+// ==================== INIT ====================
+function init(){
+  soundOn = getLS(LS.snd, true);
+  settings = Object.assign(settings, getLS(LS.cfg, {}));
+  PARTIAL_CREDIT_MODE = settings.partialMode || PARTIAL_CREDIT_MODE;
+  $('btnSound').textContent = soundOn ? '🔊 เปิดเสียง' : '🔇 ปิดเสียง';
+  $('chkPreRev').checked = !!settings.allowPreReview;
+  $('selPartial').value = PARTIAL_CREDIT_MODE;
+  $('gasUrlIn').value = activeGasUrl();
+  updateGasStatus();
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
-    if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
+  user = getLS(LS.user, null);
+  if(user && user.name){
+    showApp();
+  }else{
+    $('loginView').classList.remove('hidden');
+    $('appView').classList.add('hidden');
+  }
+
+  $('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('inName').value.trim();
+    const room = $('inRoom').value.trim();
+    const no = $('inNo').value.trim();
+    if(!name || !room || !no) return;
+    user = { name, room, no };
+    setLS(LS.user, user);
+    beep('ok');
+    showApp();
+  });
+}
+
+function showApp(){
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('uBadge').textContent = `👤 ${user.name} (${user.room} เลขที่ ${user.no})`;
+  $('greetText').textContent = `สวัสดี ${user.name}! พร้อมลุย O-NET วิทย์ ป.6 แล้วหรือยัง?`;
+  renderLearn();
+  renderPracticeGrid();
+  renderDashboard();
+}
+
+function toggleSound(){
+  soundOn = !soundOn; setLS(LS.snd, soundOn);
+  $('btnSound').textContent = soundOn ? '🔊 เปิดเสียง' : '🔇 ปิดเสียง';
+  if(soundOn) beep('tap');
+}
+
+function switchStudent(){
+  if(!confirm('ต้องการเปลี่ยนผู้เรียนใช่ไหม?\n(ระบบจะล้างชื่อที่แสดงบนหน้าจอ แต่ประวัติคะแนนเก่าทั้งหมดยังถูกเก็บไว้สำหรับครูส่งออกได้)')) return;
+  stopTimer();
+  try { localStorage.removeItem(LS.user); } catch {}
+  user = null; quiz = null;
+  $('inName').value=''; $('inRoom').value=''; $('inNo').value='';
+  $('appView').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+}
+
+function goTab(tab){
+  if(quiz && tab !== 'quiz'){
+    if(!confirm('คุณกำลังทำแบบทดสอบอยู่ หากเปลี่ยนหน้าจะยกเลิกการทำรอบนี้ ยืนยันหรือไม่?')) return;
+    stopTimer(); quiz = null;
+    $('quizRun').classList.add('hidden'); $('quizResult').classList.add('hidden'); $('quizMenu').classList.remove('hidden');
+  }
+  ['dashboard','learn','quiz','teacher'].forEach(t => {
+    $(t+'View').classList.toggle('hidden', t !== tab);
+    document.querySelector(`.tab[data-tab="${t}"]`).classList.toggle('active', t === tab);
+  });
+  if(tab === 'dashboard') renderDashboard();
+  if(tab === 'teacher' && teacherUnlocked) renderTeacherTable();
+}
+
+// ==================== READING PROGRESS ====================
+function getReadSet(){
+  const all = getLS(LS.read, {});
+  return new Set(all[userKey(user)] || []);
+}
+function toggleRead(stdId){
+  const all = getLS(LS.read, {});
+  const k = userKey(user);
+  const s = new Set(all[k] || []);
+  if(s.has(stdId)) s.delete(stdId); else { s.add(stdId); beep('ok'); toast(`บันทึกว่าอ่าน ${stdId} จบแล้ว!`); }
+  all[k] = Array.from(s);
+  setLS(LS.read, all);
+  renderLearn();
+  renderDashboard();
+}
+
+function renderLearn(){
+  const read = getReadSet();
+  const c = $('learnContainer');
+  let html = ''; let lastStrand = '';
+  STANDARDS.forEach(st => {
+    if(st.strand !== lastStrand){
+      lastStrand = st.strand;
+      const group = STANDARDS.filter(x => x.strand === lastStrand);
+      const gPts = group.reduce((a,b)=>a+b.pts,0);
+      html += `<div class="strand-hdr"><span>${esc(lastStrand)}</span><span>รวม ${gPts} คะแนน</span></div>`;
     }
+    const isDone = read.has(st.id);
+    const inds = st.inds.map(i => `<span class="ind-tag">${esc(i)}</span>`).join('');
+    const tbl = st.table ? `<table class="ktable"><thead><tr>${st.table[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${st.table.slice(1).map(r=>`<tr>${r.map(d=>`<td>${esc(d)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    const bullets = st.summary.map(x => `<li>${esc(x)}</li>`).join('');
+    html += `<details class="kcard ${isDone?'done':''}" id="k_${st.id.replace(/\s+/g,'_')}">
+      <summary>
+        <span>${isDone?'✅':'📖'} ${esc(st.id)} : ${esc(st.title)}</span>
+        <span class="pill ${isDone?'mint':''}" style="font-size:.78rem">${st.mcq+st.cmc} ข้อ (${st.pts} คะแนน)</span>
+      </summary>
+      <div class="kbody">
+        <div style="margin-bottom:8px"><b class="font-p" style="font-size:.86rem">ตัวชี้วัดในผังข้อสอบ (${st.inds.length} ตัวชี้วัด):</b> ${inds}</div>
+        <ul style="margin:6px 0 10px;padding-left:20px">${bullets}</ul>
+        ${tbl}
+        <div class="kbox">💡 <b>เทคนิคจำ / ข้อควรระวังในการสอบ:</b> ${esc(st.tip)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn ${isDone?'btn-g':'btn-m'} btn-sm" onclick="toggleRead('${st.id}')">${isDone?'↩️ ยกเลิกเครื่องหมายอ่านจบ':'✅ อ่านจบแล้ว / เข้าใจบทนี้แล้ว'}</button>
+          <button class="btn btn-p btn-sm" onclick="goTab('quiz');startPractice('${st.id}')">✏️ ทำข้อสอบเรื่อง ${esc(st.id)}</button>
+        </div>
+      </div>
+    </details>`;
+  });
+  c.innerHTML = html;
+}
 
-    // แปลงข้อมูล รองรับทั้ง JSON (text/plain, application/json) และ Form Parameter
-    let payload = {};
-    if (e && e.postData && e.postData.contents) {
-      try {
-        payload = JSON.parse(e.postData.contents);
-      } catch (err) {
-        payload = e.parameter || { rawContents: e.postData.contents };
+function jumpToKnowledge(stdId){
+  goTab('learn');
+  const el = $('k_'+stdId.replace(/\s+/g,'_'));
+  if(el){ el.open = true; el.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+
+// ==================== DASHBOARD & SVG CHART ====================
+function myRecords(){
+  const hist = getLS(LS.hist, []);
+  return hist.filter(r => r.student && r.student.name===user.name && r.student.room===user.room && String(r.student.no)===String(user.no));
+}
+function latestOf(mode){
+  const list = myRecords().filter(r => r.mode === mode);
+  return list.length ? list[list.length - 1] : null;
+}
+function renderDashboard(){
+  const read = getReadSet();
+  const rPct = Math.round((read.size / STANDARDS.length) * 100);
+  const pre = latestOf('Pre-test');
+  const post = latestOf('Post-test');
+  const gain = (pre && post) ? Math.round((post.score - pre.score)*100)/100 : null;
+
+  $('stRead').textContent = `${read.size}/${STANDARDS.length}`;
+  $('stReadPct').textContent = `${rPct}%`;
+  $('stPre').textContent = pre ? pre.score : '-';
+  $('stPost').textContent = post ? post.score : '-';
+  $('stGain').textContent = gain === null ? '-' : (gain>=0?`+${gain}`:`${gain}`);
+
+  const totalPct = Math.round(rPct*0.5 + (pre?25:0) + (post?25:0));
+  $('topBar').style.width = totalPct + '%';
+  $('topPct').textContent = totalPct + '%';
+
+  renderSVGChart(pre, post);
+  renderAdvice(pre, post, read);
+
+  $('dashReadList').innerHTML = STANDARDS.map(st => {
+    const done = read.has(st.id);
+    return `<div style="padding:10px 12px;border-radius:12px;border:1.5px solid ${done?'var(--mint)':'var(--line)'};background:${done?'var(--mint-l)':'#fff'};display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <div><b class="font-p" style="font-size:.86rem">${done?'✅':'📘'} ${esc(st.id)}</b><div class="note" style="font-size:.78rem">${esc(st.title)}</div></div>
+      <button class="btn btn-g btn-sm" onclick="jumpToKnowledge('${st.id}')">${done?'ทบทวน':'อ่าน'}</button>
+    </div>`;
+  }).join('');
+}
+
+function renderSVGChart(pre, post){
+  const W = 720, H = 260, pL = 44, pR = 16, pT = 22, pB = 46;
+  const cw = W - pL - pR, ch = H - pT - pB;
+  const step = cw / STANDARDS.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:760px;display:block;margin:0 auto;font-family:Prompt,sans-serif">`;
+  for(let v=0; v<=100; v+=25){
+    const y = pT + ch - (v/100)*ch;
+    s += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    s += `<text x="${pL-8}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">${v}%</text>`;
+  }
+  STANDARDS.forEach((st, i) => {
+    const x0 = pL + i*step;
+    const prePct = pre && pre.byStandard && pre.byStandard[st.id] ? Math.round((pre.byStandard[st.id].got / pre.byStandard[st.id].max)*100) : 0;
+    const postPct = post && post.byStandard && post.byStandard[st.id] ? Math.round((post.byStandard[st.id].got / post.byStandard[st.id].max)*100) : 0;
+    const bw = Math.min(20, step*0.33);
+    const h1 = (prePct/100)*ch, h2 = (postPct/100)*ch;
+    const bx1 = x0 + step/2 - bw - 2, bx2 = x0 + step/2 + 2;
+    s += `<rect x="${bx1}" y="${pT+ch-h1}" width="${bw}" height="${h1}" rx="4" fill="#38bdf8"><title>${st.id} ก่อนเรียน: ${prePct}%</title></rect>`;
+    s += `<rect x="${bx2}" y="${pT+ch-h2}" width="${bw}" height="${h2}" rx="4" fill="#10b981"><title>${st.id} หลังเรียน: ${postPct}%</title></rect>`;
+    if(pre) s += `<text x="${bx1+bw/2}" y="${pT+ch-h1-4}" text-anchor="middle" font-size="9" fill="#0284c7">${prePct}</text>`;
+    if(post) s += `<text x="${bx2+bw/2}" y="${pT+ch-h2-4}" text-anchor="middle" font-size="9" fill="#059669">${postPct}</text>`;
+    s += `<text x="${x0+step/2}" y="${H-22}" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">${esc(st.id)}</text>`;
+    s += `<text x="${x0+step/2}" y="${H-8}" text-anchor="middle" font-size="9" fill="#64748b">${st.pts} คะแนน</text>`;
+  });
+  s += `<rect x="${W-205}" y="2" width="12" height="12" rx="3" fill="#38bdf8"/><text x="${W-188}" y="12" font-size="11" fill="#334155">ก่อนเรียน</text>`;
+  s += `<rect x="${W-118}" y="2" width="12" height="12" rx="3" fill="#10b981"/><text x="${W-101}" y="12" font-size="11" fill="#334155">หลังเรียน</text>`;
+  s += `</svg>`;
+  $('chartBox').innerHTML = s;
+}
+
+function renderAdvice(pre, post, read){
+  const src = post || pre;
+  const el = $('adviceCard');
+  if(!src){
+    el.innerHTML = `<h3 style="margin:0 0 6px;color:var(--sky-d)">💡 คำแนะนำการเริ่มเรียน</h3><p style="margin:0">ลองทำ <b>แบบทดสอบก่อนเรียน (Pre-test)</b> ก่อน 1 รอบ เพื่อให้ระบบช่วยวิเคราะห์จุดแข็งและมาตรฐานที่ควรทบทวนก่อนลงมืออ่านใบความรู้ครับ</p>`;
+    return;
+  }
+  const weak = STANDARDS.filter(st => {
+    const b = src.byStandard && src.byStandard[st.id];
+    return b && (b.got / b.max) < 0.7;
+  });
+  if(!weak.length){
+    el.innerHTML = `<h3 style="margin:0 0 6px;color:var(--mint-d)">🌟 เยี่ยมมาก! คุณทำคะแนนได้ดีทุกมาตรฐาน</h3><p style="margin:0">ทุกมาตรฐานได้คะแนนตั้งแต่ 70% ขึ้นไป ลองฝึกทำข้อสอบทบทวนหรือทำ Post-test เพื่อรักษามาตรฐานครับ</p>`;
+    return;
+  }
+  el.innerHTML = `<h3 style="margin:0 0 6px;color:var(--coral-d)">🎯 มาตรฐานที่ควรกลับไปทบทวนเพิ่ม</h3>
+    <p style="margin:0 0 8px">อ้างอิงจากผล <b>${esc(src.mode)}</b> ล่าสุด (${src.score}/100 คะแนน) แนะนำให้ทบทวนหัวข้อเหล่านี้:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">${weak.map(st => `<button class="btn btn-r btn-sm" onclick="jumpToKnowledge('${st.id}')">📘 ทบทวน ${esc(st.id)} (${Math.round((src.byStandard[st.id].got/src.byStandard[st.id].max)*100)}%)</button>`).join('')}</div>`;
+}
+
+// ==================== QUIZ ENGINE ====================
+function renderPracticeGrid(){
+  $('practiceGrid').innerHTML = STANDARDS.map(st => {
+    const cnt = PRE_Q.filter(q=>q.std===st.id).length + POST_Q.filter(q=>q.std===st.id).length;
+    return `<div style="border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+      <div><span class="pill" style="font-size:.76rem">${esc(st.id)} • ${st.pts} คะแนน</span><div class="font-p" style="font-weight:600;margin-top:6px;font-size:.92rem">${esc(st.title)}</div><div class="note">คลังฝึก ${cnt} ข้อ</div></div>
+      <button class="btn btn-p btn-sm" onclick="startPractice('${st.id}')">ฝึกทำเลย</button>
+    </div>`;
+  }).join('');
+}
+
+function stopTimer(){ if(quiz && quiz.timerId){ clearInterval(quiz.timerId); quiz.timerId = null; } }
+
+function startQuiz(kind){
+  stopTimer();
+  const isPost = kind === 'post';
+  quiz = {
+    kind, mode: isPost ? 'Post-test' : 'Pre-test',
+    title: isPost ? 'แบบทดสอบหลังเรียน / จำลองสอบจริง (Post-test)' : 'แบบทดสอบก่อนเรียน (Pre-test)',
+    qs: isPost ? POST_Q : PRE_Q, ans: {}, idx: 0, checked: {}, startedAt: Date.now(), leftSec: isPost ? 3600 : 0, timerId: null
+  };
+  openQuizRun(isPost);
+}
+
+function startPractice(stdId){
+  stopTimer();
+  const qs = [...PRE_Q, ...POST_Q].filter(q => q.std === stdId);
+  quiz = { kind:'practice', std:stdId, mode:`ฝึกทำ ${stdId}`, title:`ฝึกทำเฉพาะเรื่อง ${stdId}`, qs, ans:{}, checked:{}, idx:0, startedAt:Date.now(), leftSec:0, timerId:null };
+  openQuizRun(false);
+}
+
+function openQuizRun(withTimer){
+  $('quizMenu').classList.add('hidden');
+  $('quizResult').classList.add('hidden');
+  $('quizRun').classList.remove('hidden');
+  $('qzTitle').textContent = quiz.title;
+  $('qzSub').textContent = `(${quiz.qs.length} ข้อ • เต็ม ${quiz.qs.length*5} คะแนน)`;
+  const tEl = $('qzTimer');
+  if(withTimer){
+    tEl.classList.remove('hidden','urgent');
+    tickTimer();
+    quiz.timerId = setInterval(() => {
+      quiz.leftSec--; tickTimer();
+      if(quiz.leftSec <= 0){ stopTimer(); toast('หมดเวลาสอบแล้ว ระบบกำลังส่งคำตอบอัตโนมัติ'); submitQuiz(true); }
+    }, 1000);
+  }else tEl.classList.add('hidden');
+  renderDots(); renderQuestion();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function tickTimer(){
+  const m = Math.floor(Math.max(0,quiz.leftSec)/60), s = Math.max(0,quiz.leftSec)%60;
+  const el = $('qzTimer');
+  el.textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('urgent', quiz.leftSec <= 300);
+}
+
+function exitQuiz(){
+  if(!confirm('ต้องการออกจากแบบทดสอบนี้ใช่ไหม? คำตอบที่ยังไม่ได้ส่งจะไม่ถูกบันทึก')) return;
+  stopTimer(); quiz = null;
+  $('quizRun').classList.add('hidden'); $('quizResult').classList.add('hidden'); $('quizMenu').classList.remove('hidden');
+}
+
+function isAnswered(q, a){
+  if(q.type === 'mcq') return a !== undefined && a !== null;
+  return Array.isArray(a) && q.sub.every((_,i) => a[i] !== undefined && a[i] !== null);
+}
+
+function renderDots(){
+  $('qDots').innerHTML = quiz.qs.map((q,i) => `<button class="qdot ${i===quiz.idx?'cur':isAnswered(q,quiz.ans[q.id])?'ans':''}" onclick="jumpQ(${i})">${i+1}</button>`).join('');
+}
+function jumpQ(i){ quiz.idx = i; renderDots(); renderQuestion(); }
+
+function scoreQuestion(q, a){
+  if(q.type === 'mcq'){
+    const ok = a === q.ans;
+    return { pts: ok ? 5 : 0, max: 5, correct: ok, subOk: ok ? 1 : 0 };
+  }
+  let ok = 0;
+  q.sub.forEach((s,i) => { if(Array.isArray(a) && a[i] === s.a) ok++; });
+  const mode = settings.partialMode || PARTIAL_CREDIT_MODE;
+  let pts = 0;
+  if(mode === 'all_or_nothing') pts = ok === q.sub.length ? 5 : 0;
+  else if(mode === 'proportional') pts = Math.round((ok / q.sub.length) * 5 * 100) / 100;
+  else pts = ok === q.sub.length ? 5 : (ok === 3 ? 2 : 0);
+  return { pts, max: 5, correct: ok === q.sub.length, subOk: ok };
+}
+
+function renderQuestion(){
+  const q = quiz.qs[quiz.idx];
+  const a = quiz.ans[q.id];
+  const checked = !!quiz.checked[q.id];
+  const isPrac = quiz.kind === 'practice';
+  const thaiL = ['ก','ข','ค','ง'];
+  let body = '';
+
+  if(q.type === 'mcq'){
+    body = q.opts.map((opt, idx) => {
+      let cls = a === idx ? 'sel' : '';
+      if(isPrac && checked){
+        if(idx === q.ans) cls = 'correct';
+        else if(a === idx) cls = 'wrong';
       }
-    } else if (e && e.parameter) {
-      payload = e.parameter;
-    }
+      return `<div class="opt ${cls}" onclick="${isPrac&&checked?'':`pickMcq('${q.id}',${idx})`}">
+        <b class="font-p">${thaiL[idx]}.</b><span>${esc(opt)}</span>
+      </div>`;
+    }).join('');
+  }else{
+    body = `<table class="cmc-table"><thead><tr><th>ข้อย่อย / ข้อความพิจารณา</th><th class="cmc-cell">${esc(q.labels[0])}</th><th class="cmc-cell">${esc(q.labels[1])}</th></tr></thead><tbody>` +
+      q.sub.map((s, si) => {
+        const val = Array.isArray(a) ? a[si] : undefined;
+        let rowBg = '';
+        if(isPrac && checked) rowBg = val === s.a ? 'background:#dcfce7' : 'background:#ffe4e6';
+        return `<tr style="${rowBg}">
+          <td>${si+1}. ${esc(s.t)}${isPrac&&checked?` <span class="note"><b>(เฉลย: ${esc(q.labels[s.a])})</b></span>`:''}</td>
+          <td class="cmc-cell"><input type="radio" name="cmc_${q.id}_${si}" ${val===0?'checked':''} ${isPrac&&checked?'disabled':''} onchange="pickCmc('${q.id}',${si},0)" style="width:20px;height:20px;cursor:pointer"></td>
+          <td class="cmc-cell"><input type="radio" name="cmc_${q.id}_${si}" ${val===1?'checked':''} ${isPrac&&checked?'disabled':''} onchange="pickCmc('${q.id}',${si},1)" style="width:20px;height:20px;cursor:pointer"></td>
+        </tr>`;
+      }).join('') + `</tbody></table>`;
+  }
 
-    // รองรับทั้งส่งทีละ 1 รายการ และส่งแบบชุด (array)
-    const rows = Array.isArray(payload)
-      ? payload
-      : (Array.isArray(payload.records) ? payload.records : [payload]);
+  let feedback = '';
+  if(isPrac && checked){
+    const sc = scoreQuestion(q, a);
+    feedback = `<div class="exp-box ${sc.pts<5?'bad':''}">
+      <b>${sc.pts===5?'✅ ยอดเยี่ยม! ได้เต็ม 5 คะแนน':sc.pts>0?`⚠️ ได้คะแนนบางส่วน ${sc.pts}/5 คะแนน`:'❌ ยังไม่ถูก (0/5 คะแนน)'}</b><br>
+      ${esc(q.exp)}<div style="margin-top:8px"><button class="btn btn-g btn-sm" onclick="jumpToKnowledge('${q.std}')">📘 เปิดใบความรู้ ${esc(q.std)}</button></div>
+    </div>`;
+  }
 
-    // สร้างหัวตารางอัตโนมัติหากชีตยังว่าง
-    if (sheet.getLastRow() === 0) {
-      const headers = [
-        'เวลาบันทึก (Server)',
-        'วันเวลาที่ทำแบบทดสอบ',
-        'ชื่อ-นามสกุล',
-        'ชั้น/ห้อง',
-        'เลขที่',
-        'ประเภทแบบทดสอบ',
-        'คะแนนรวม',
-        'คะแนนเต็ม',
-        'คะแนนพัฒนาการ',
-        'คะแนนแยกมาตรฐาน/ตัวชี้วัด',
-        'บันทึกคำตอบรายข้อ',
-        'ข้อมูลดิบ (JSON)'
-      ];
-      sheet.appendRow(headers);
-      sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
-      sheet.setFrozenRows(1);
-    }
+  const badge = q.type==='cmc' ? '<span class="pill sun">เลือกตอบเชิงซ้อน (5 คะแนน)</span>' : '<span class="pill">ปรนัย 4 ตัวเลือก (5 คะแนน)</span>';
+  $('qArea').innerHTML = `<div class="q-box pop">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px">
+      <b class="font-p" style="color:var(--sky-d)">ข้อที่ ${quiz.idx+1} / ${quiz.qs.length}</b> ${badge}
+      <span class="ind-tag">${esc(q.std)} • ${esc(q.ind)}</span>
+    </div>
+    <p style="font-size:1.05rem;font-weight:600;margin:0 0 12px">${esc(q.q)}</p>
+    ${body}
+    ${feedback}
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px">
+      <button class="btn btn-g" onclick="jumpQ(${Math.max(0,quiz.idx-1)})" ${quiz.idx===0?'disabled':''}>⬅️ ข้อก่อนหน้า</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${isPrac && !checked ? `<button class="btn btn-y" onclick="checkPractice('${q.id}')">🔍 ตรวจคำตอบข้อนี้</button>` : ''}
+        ${quiz.idx < quiz.qs.length-1 ? `<button class="btn btn-p" onclick="jumpQ(${quiz.idx+1})">ข้อถัดไป ➡️</button>` : `<button class="btn btn-m" onclick="submitQuiz()">ส่งคำตอบทั้งหมด ✅</button>`}
+      </div>
+    </div>
+  </div>`;
+}
 
-    const serverTime = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+function pickMcq(qid, idx){
+  quiz.ans[qid] = idx; beep('tap'); renderDots(); renderQuestion();
+}
+function pickCmc(qid, si, val){
+  if(!Array.isArray(quiz.ans[qid])) quiz.ans[qid] = [];
+  quiz.ans[qid][si] = val; beep('tap'); renderDots();
+}
+function checkPractice(qid){
+  const q = quiz.qs.find(x => x.id === qid);
+  if(!isAnswered(q, quiz.ans[qid])){ toast('กรุณาเลือกคำตอบให้ครบก่อนกดตรวจครับ'); return; }
+  quiz.checked[qid] = true;
+  const sc = scoreQuestion(q, quiz.ans[qid]);
+  beep(sc.pts===5?'ok':'bad');
+  renderQuestion();
+}
 
-    // บังคับให้เป็นข้อความ กัน Sheets แปลง "6/1" เป็นวันที่ หรือแปลเป็นสูตร
-    const asText = (v) => {
-      if (v === undefined || v === null || v === '') return '';
-      const s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
-      return "'" + s;
-    };
+function submitQuiz(force){
+  if(!force){
+    const miss = quiz.qs.filter(q => !isAnswered(q, quiz.ans[q.id])).length;
+    const msg = miss ? `ยังมี ${miss} ข้อที่ตอบไม่ครบ ต้องการส่งคำตอบเลยหรือไม่?` : 'ยืนยันส่งคำตอบทั้งหมดใช่หรือไม่?';
+    if(!confirm(msg)) return;
+  }
+  stopTimer();
+  let score = 0, maxScore = quiz.qs.length * 5;
+  const byStd = {};
+  const answers = [];
+  quiz.qs.forEach(q => {
+    const a = quiz.ans[q.id];
+    const sc = scoreQuestion(q, a);
+    score += sc.pts;
+    if(!byStd[q.std]) byStd[q.std] = { got:0, max:0 };
+    byStd[q.std].got = Math.round((byStd[q.std].got + sc.pts)*100)/100;
+    byStd[q.std].max += sc.max;
+    const ansLabel = q.type==='mcq' ? (a===undefined?'ไม่ตอบ':['ก','ข','ค','ง'][a]) : (Array.isArray(a)?a.map(v=>v===undefined?'-':q.labels[v]).join('/'):'ไม่ตอบ');
+    answers.push({ id:q.id, std:q.std, ind:q.ind, type:q.type, userAns:ansLabel, pts:sc.pts, max:sc.max });
+  });
+  score = Math.round(score*100)/100;
 
-    const pick = (obj, keys, fallback = '') => {
-      for (const k of keys) {
-        if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== '') {
-          return obj[k];
-        }
-      }
-      return fallback;
-    };
+  let gain = '';
+  if(quiz.mode === 'Post-test'){
+    const pre = latestOf('Pre-test');
+    if(pre) gain = Math.round((score - pre.score)*100)/100;
+  }
 
-    let added = 0;
-    rows.forEach((item) => {
-      if (!item || typeof item !== 'object') return;
-      const student = (item.student && typeof item.student === 'object') ? item.student : item;
+  const now = new Date();
+  const ts = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  const rec = {
+    rid: 'r_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+    timestamp: ts,
+    student: { name:user.name, room:user.room, no:String(user.no) },
+    mode: quiz.mode, score, maxScore, gain,
+    byStandard: byStd, answers, synced: 'local'
+  };
 
-      const timestamp = pick(item, ['timestamp', 'dateTime', 'date', 'createdAt', 'submittedAt']);
-      const name      = pick(student, ['name', 'studentName', 'fullName', 'fullname']) ||
-                        pick(item, ['name', 'studentName', 'fullName', 'fullname']);
-      const room      = pick(student, ['room', 'classRoom', 'classroom', 'gradeRoom', 'grade']) ||
-                        pick(item, ['room', 'classRoom', 'classroom', 'gradeRoom', 'grade']);
-      const number    = pick(student, ['number', 'studentNo', 'no', 'seatNo']) !== ''
-                        ? pick(student, ['number', 'studentNo', 'no', 'seatNo'])
-                        : pick(item, ['number', 'studentNo', 'no', 'seatNo']);
-      const mode      = pick(item, ['mode', 'quizType', 'type', 'testType', 'examType']);
-      const score     = pick(item, ['score', 'totalScore', 'points']);
-      const maxScore  = pick(item, ['maxScore', 'fullScore', 'total']);
-      const gain      = pick(item, ['gain', 'growth', 'improvement', 'diff', 'delta']);
-      const byStd     = pick(item, ['byStandard', 'breakdown', 'indicatorScores', 'standards', 'scoresByStandard']);
-      const answers   = pick(item, ['answers', 'responses', 'details', 'answerLog', 'items']);
+  const hist = getLS(LS.hist, []);
+  hist.push(rec);
+  setLS(LS.hist, hist);
+  if(activeGasUrl()) sendToSheets(rec, false);
 
-      sheet.appendRow([
-        asText(serverTime),
-        asText(timestamp),
-        asText(name),
-        asText(room),
-        number,
-        asText(mode),
-        score,
-        maxScore,
-        gain,
-        asText(byStd),
-        asText(answers),
-        asText(item)
-      ]);
-      added++;
-    });
+  beep(score/maxScore>=0.6?'win':'ok');
+  if(score/maxScore>=0.7) confetti();
 
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'success', rowsAdded: added }))
-      .setMimeType(ContentService.MimeType.JSON);
+  const showKey = (quiz.mode !== 'Pre-test') || settings.allowPreReview;
+  renderResult(rec, quiz.qs, quiz.ans, showKey);
+  quiz = null;
+  renderDashboard();
+}
 
-  } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'error', message: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    if (lock.hasLock()) {
-      lock.releaseLock();
+function renderResult(rec, qs, ansMap, showKey){
+  $('quizRun').classList.add('hidden');
+  const box = $('quizResult');
+  box.classList.remove('hidden');
+  const gainHtml = rec.gain !== '' ? `<div class="stat coral"><div>คะแนนพัฒนาการ</div><div class="num">${rec.gain>=0?'+':''}${rec.gain}</div><div class="note">เทียบกับ Pre-test</div></div>` : '';
+  let review = '';
+  if(showKey){
+    review = `<h3 style="margin:18px 0 8px;color:var(--sky-d)">🔍 เฉลยละเอียดครบทุกข้อ</h3>` + qs.map((q,i) => {
+      const a = ansMap[q.id];
+      const sc = scoreQuestion(q, a);
+      const ansTxt = q.type==='mcq' ? (a===undefined?'ไม่ตอบ':['ก','ข','ค','ง'][a]+'. '+q.opts[a]) : q.sub.map((s,si)=>`${si+1}:${Array.isArray(a)&&a[si]!==undefined?q.labels[a[si]]:'-'}`).join(' | ');
+      const keyTxt = q.type==='mcq' ? ['ก','ข','ค','ง'][q.ans]+'. '+q.opts[q.ans] : q.sub.map((s,si)=>`${si+1}:${q.labels[s.a]}`).join(' | ');
+      return `<div class="exp-box ${sc.pts<5?'bad':''}" style="margin-bottom:10px">
+        <b>ข้อ ${i+1} (${esc(q.std)} • ${esc(q.ind)}) — ${sc.pts}/5 คะแนน</b><br>
+        ${esc(q.q)}<br>
+        <span class="note">คำตอบของคุณ: <b>${esc(ansTxt)}</b> • เฉลย: <b>${esc(keyTxt)}</b></span><br>
+        <div style="margin-top:4px">${esc(q.exp)}</div>
+      </div>`;
+    }).join('');
+  }else{
+    review = `<div class="kbox">🔒 โหมด Pre-test ซ่อนเฉลยไว้เพื่อใช้วัดพัฒนาการหลังเรียน คุณครูสามารถเปิดให้ดูเฉลยได้ในหน้า "สำหรับครู" ครับ</div>`;
+  }
+  box.innerHTML = `<div class="card pop">
+    <h2 style="margin:0 0 10px;color:var(--sky-d)">🎉 ส่งคำตอบเรียบร้อย: ${esc(rec.mode)}</h2>
+    <div class="grid g3">
+      <div class="stat mint"><div>คะแนนที่ได้</div><div class="num">${rec.score}/${rec.maxScore}</div><div class="note">${Math.round((rec.score/rec.maxScore)*100)}%</div></div>
+      <div class="stat sky"><div>บันทึกผล</div><div class="num" style="font-size:1.3rem">${activeGasUrl()?'กำลังส่งชีต':'ในเครื่อง'}</div><div class="note">${esc(rec.timestamp)}</div></div>
+      ${gainHtml}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn btn-p" onclick="goTab('dashboard')">📊 ดูกราฟพัฒนาการ</button>
+      <button class="btn btn-m" onclick="goTab('learn')">📘 ไปอ่านใบความรู้</button>
+      <button class="btn btn-g" onclick="$('quizResult').classList.add('hidden');$('quizMenu').classList.remove('hidden')">กลับเมนูแบบทดสอบ</button>
+    </div>
+    ${review}
+  </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ==================== TEACHER & EXPORT & SHEETS ====================
+function unlockTeacher(){
+  if($('pinIn').value.trim() === TEACHER_PIN){
+    teacherUnlocked = true;
+    $('tLock').classList.add('hidden');
+    $('tPanel').classList.remove('hidden');
+    $('pinIn').value = '';
+    renderTeacherTable();
+    beep('ok');
+  }else{ beep('bad'); toast('รหัส PIN ไม่ถูกต้อง (ค่าเริ่มต้นคือ 1234)'); }
+}
+function lockTeacher(){
+  teacherUnlocked = false;
+  $('tPanel').classList.add('hidden');
+  $('tLock').classList.remove('hidden');
+}
+function saveSettings(){
+  settings.allowPreReview = $('chkPreRev').checked;
+  settings.partialMode = $('selPartial').value;
+  PARTIAL_CREDIT_MODE = settings.partialMode;
+  setLS(LS.cfg, settings);
+  toast('บันทึกการตั้งค่าแล้ว');
+}
+function saveGasUrl(){
+  const u = $('gasUrlIn').value.trim();
+  try { if(u) localStorage.setItem(LS.gas, u); else localStorage.removeItem(LS.gas); } catch {}
+  updateGasStatus();
+  toast(u ? 'บันทึก URL Google Sheets แล้ว' : 'ล้าง URL แล้ว');
+}
+function updateGasStatus(){
+  const u = activeGasUrl();
+  $('gasStatus').textContent = u ? `เชื่อมต่อแล้ว: ${u.slice(0,48)}...` : 'ยังไม่ได้ใส่ URL (บันทึกผลเฉพาะในเครื่องนี้)';
+}
+async function sendToSheets(rec, isTest){
+  const url = activeGasUrl();
+  if(!url){ if(isTest) toast('กรุณาวาง URL Google Apps Script ก่อนครับ'); return; }
+  const payload = Object.assign({}, rec);
+  delete payload.rid; delete payload.synced;
+  const markSynced = st => {
+    if(isTest) return;
+    const h = getLS(LS.hist, []);
+    const i = h.findIndex(x => x.rid === rec.rid);
+    if(i > -1){ h[i].synced = st; setLS(LS.hist, h); if(teacherUnlocked) renderTeacherTable(); }
+  };
+  try{
+    const res = await fetch(url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+    if(res.ok){ markSynced('ok'); if(isTest) toast('ทดสอบส่งเข้า Google Sheets สำเร็จ!'); }
+    else throw new Error('HTTP '+res.status);
+  }catch(e){
+    try{
+      await fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+      markSynced('sent');
+      if(isTest) toast('ส่งคำขอแล้ว กรุณาเช็กแถวใหม่ใน Google Sheets');
+    }catch{
+      markSynced('fail');
+      if(isTest) toast('ส่งไม่สำเร็จ กรุณาเช็กอินเทอร์เน็ตและ URL /exec');
     }
   }
 }
+function testWebhook(){
+  sendToSheets({
+    timestamp: new Date().toLocaleString('th-TH'),
+    student:{name:'ทดสอบระบบ',room:'ป.6/0',no:'0'},
+    mode:'TEST', score:100, maxScore:100, gain:0,
+    byStandard:{'ว 1.1':{got:5,max:5}}, answers:[{id:'test',pts:5,max:5}]
+  }, true);
+}
+function resendUnsent(){
+  const list = getLS(LS.hist, []).filter(r => r.synced !== 'ok' && r.synced !== 'sent');
+  if(!list.length){ toast('ไม่มีรายการค้างส่งครับ'); return; }
+  list.forEach(r => sendToSheets(r, false));
+  toast(`กำลังส่งซ้ำ ${list.length} รายการ`);
+}
+function renderTeacherTable(){
+  const hist = getLS(LS.hist, []);
+  $('recCount').textContent = hist.length;
+  const tb = $('histTable').querySelector('tbody');
+  if(!hist.length){ tb.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b">ยังไม่มีข้อมูลการทำแบบทดสอบ</td></tr>'; return; }
+  tb.innerHTML = [...hist].reverse().map(r => {
+    const stdTxt = Object.entries(r.byStandard||{}).map(([k,v])=>`${k}: ${v.got}/${v.max}`).join('<br>');
+    const ansTxt = (r.answers||[]).map(a=>`${a.id}(${a.ind}): ${a.userAns} [${a.pts}/${a.max}]`).join(' | ');
+    const sLbl = r.synced==='ok'?'✅ ส่งแล้ว':r.synced==='sent'?'📤 ส่งแล้ว*':r.synced==='fail'?'❌ พลาด':'💾 ในเครื่อง';
+    return `<tr>
+      <td>${esc(r.timestamp)}</td><td>${esc(r.student?.name)}</td><td>${esc(r.student?.room)}</td><td>${esc(r.student?.no)}</td>
+      <td>${esc(r.mode)}</td><td><b>${r.score}/${r.maxScore}</b></td><td>${r.gain===''||r.gain===undefined?'-':(r.gain>=0?'+':'')+r.gain}</td>
+      <td>${stdTxt}</td><td>${sLbl}</td><td style="min-width:180px;font-size:.78rem">${esc(ansTxt)}</td>
+    </tr>`;
+  }).join('');
+}
+function clearHistory(){
+  if(!confirm('ยืนยันล้างประวัติผลสอบทั้งหมดในเครื่องนี้หรือไม่? (ควรส่งออก CSV ก่อนล้าง)')) return;
+  setLS(LS.hist, []); renderTeacherTable(); renderDashboard(); toast('ล้างประวัติแล้ว');
+}
+function exportCSV(){
+  const hist = getLS(LS.hist, []);
+  if(!hist.length){ toast('ยังไม่มีข้อมูลสำหรับส่งออกครับ'); return; }
+  const csvSafe = v => {
+    let s = String(v ?? '');
+    if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g,'""') + '"';
+  };
+  const excelText = v => '="' + String(v ?? '').replace(/"/g,'""') + '"';
+  const hdr = ['วันที่-เวลา','ชื่อ-นามสกุล','ห้อง','เลขที่','ประเภทแบบทดสอบ','คะแนนรวม','คะแนนเต็ม','คะแนนพัฒนาการ','คะแนนแยกมาตรฐาน','บันทึกคำตอบรายข้อ','สถานะส่งชีต'];
+  const rows = [hdr.map(csvSafe).join(',')];
+  hist.forEach(r => {
+    const stdTxt = Object.entries(r.byStandard||{}).map(([k,v])=>`${k}:${v.got}/${v.max}`).join('; ');
+    const ansTxt = (r.answers||[]).map(a=>`${a.id}(${a.ind})=${a.userAns}[${a.pts}/${a.max}]`).join('; ');
+    rows.push([
+      excelText(r.timestamp), csvSafe(r.student?.name), excelText(r.student?.room), r.student?.no,
+      csvSafe(r.mode), r.score, r.maxScore, r.gain===''?'-':r.gain, csvSafe(stdTxt), csvSafe(ansTxt), csvSafe(r.synced)
+    ].join(','));
+  });
+  const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type:'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ONET_SciP6_2569_Results.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('ดาวน์โหลดไฟล์ CSV (UTF-8 BOM) แล้ว');
+}
+
+function printMyReport(){
+  const pre = latestOf('Pre-test'), post = latestOf('Post-test');
+  const read = getReadSet();
+  const gain = (pre && post) ? Math.round((post.score - pre.score)*100)/100 : '-';
+  $('printArea').innerHTML = `<div class="card">
+    <h2 style="margin:0 0 6px;color:#0284c7">ใบสรุปผลการเรียน O-NET วิทยาศาสตร์ ป.6 ปีการศึกษา 2569</h2>
+    <p style="margin:0 0 12px"><b>ชื่อ-นามสกุล:</b> ${esc(user.name)} &nbsp; <b>ห้อง:</b> ${esc(user.room)} &nbsp; <b>เลขที่:</b> ${esc(user.no)}<br>
+    <b>อ่านใบความรู้แล้ว:</b> ${read.size}/${STANDARDS.length} มาตรฐาน (${Math.round((read.size/STANDARDS.length)*100)}%) &nbsp; <b>วันที่พิมพ์:</b> ${new Date().toLocaleString('th-TH')}</p>
+    <table class="ktable"><thead><tr><th>ก่อนเรียน (Pre-test)</th><th>หลังเรียน (Post-test)</th><th>พัฒนาการ</th></tr></thead>
+    <tbody><tr><td>${pre?pre.score+'/100':'-'}</td><td>${post?post.score+'/100':'-'}</td><td>${gain==='-'?'-':(gain>=0?'+':'')+gain}</td></tr></tbody></table>
+    <h4 style="margin:14px 0 6px">ผลแยกตามมาตรฐาน</h4>
+    <table class="ktable"><thead><tr><th>มาตรฐาน</th><th>หัวข้อ</th><th>ก่อนเรียน</th><th>หลังเรียน</th></tr></thead>
+    <tbody>${STANDARDS.map(st=>`<tr><td>${esc(st.id)}</td><td>${esc(st.title)}</td><td>${pre&&pre.byStandard[st.id]?pre.byStandard[st.id].got+'/'+pre.byStandard[st.id].max:'-'}</td><td>${post&&post.byStandard[st.id]?post.byStandard[st.id].got+'/'+post.byStandard[st.id].max:'-'}</td></tr>`).join('')}</tbody></table>
+  </div>`;
+  window.print();
+}
+
+init();
+</script>
+</body>
+</html>
