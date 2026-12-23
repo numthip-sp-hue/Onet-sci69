@@ -1,0 +1,132 @@
+const SHEET_NAME = 'O-NET_69_Results';
+
+// ใช้เปิดลิงก์ผ่านเบราว์เซอร์เพื่อทดสอบว่าสคริปต์ทำงานอยู่หรือไม่
+function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      status: 'ok',
+      message: 'Web App พร้อมรับข้อมูลคะแนน O-NET วิทยาศาสตร์ ป.6 ปี 2569 แล้ว'
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// รับข้อมูลที่ส่งมาจากไฟล์ HTML
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    // รอคิวสูงสุด 10 วินาที ป้องกันข้อมูลชนกันเมื่อนักเรียนกดส่งพร้อมกัน
+    lock.waitLock(10000);
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet) {
+      sheet = ss.insertSheet(SHEET_NAME);
+    }
+
+    // แปลงข้อมูล รองรับทั้ง JSON (text/plain, application/json) และ Form Parameter
+    let payload = {};
+    if (e && e.postData && e.postData.contents) {
+      try {
+        payload = JSON.parse(e.postData.contents);
+      } catch (err) {
+        payload = e.parameter || { rawContents: e.postData.contents };
+      }
+    } else if (e && e.parameter) {
+      payload = e.parameter;
+    }
+
+    // รองรับทั้งส่งทีละ 1 รายการ และส่งแบบชุด (array)
+    const rows = Array.isArray(payload)
+      ? payload
+      : (Array.isArray(payload.records) ? payload.records : [payload]);
+
+    // สร้างหัวตารางอัตโนมัติหากชีตยังว่าง
+    if (sheet.getLastRow() === 0) {
+      const headers = [
+        'เวลาบันทึก (Server)',
+        'วันเวลาที่ทำแบบทดสอบ',
+        'ชื่อ-นามสกุล',
+        'ชั้น/ห้อง',
+        'เลขที่',
+        'ประเภทแบบทดสอบ',
+        'คะแนนรวม',
+        'คะแนนเต็ม',
+        'คะแนนพัฒนาการ',
+        'คะแนนแยกมาตรฐาน/ตัวชี้วัด',
+        'บันทึกคำตอบรายข้อ',
+        'ข้อมูลดิบ (JSON)'
+      ];
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+      sheet.setFrozenRows(1);
+    }
+
+    const serverTime = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+
+    // บังคับให้เป็นข้อความ กัน Sheets แปลง "6/1" เป็นวันที่ หรือแปลเป็นสูตร
+    const asText = (v) => {
+      if (v === undefined || v === null || v === '') return '';
+      const s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+      return "'" + s;
+    };
+
+    const pick = (obj, keys, fallback = '') => {
+      for (const k of keys) {
+        if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== '') {
+          return obj[k];
+        }
+      }
+      return fallback;
+    };
+
+    let added = 0;
+    rows.forEach((item) => {
+      if (!item || typeof item !== 'object') return;
+      const student = (item.student && typeof item.student === 'object') ? item.student : item;
+
+      const timestamp = pick(item, ['timestamp', 'dateTime', 'date', 'createdAt', 'submittedAt']);
+      const name      = pick(student, ['name', 'studentName', 'fullName', 'fullname']) ||
+                        pick(item, ['name', 'studentName', 'fullName', 'fullname']);
+      const room      = pick(student, ['room', 'classRoom', 'classroom', 'gradeRoom', 'grade']) ||
+                        pick(item, ['room', 'classRoom', 'classroom', 'gradeRoom', 'grade']);
+      const number    = pick(student, ['number', 'studentNo', 'no', 'seatNo']) !== ''
+                        ? pick(student, ['number', 'studentNo', 'no', 'seatNo'])
+                        : pick(item, ['number', 'studentNo', 'no', 'seatNo']);
+      const mode      = pick(item, ['mode', 'quizType', 'type', 'testType', 'examType']);
+      const score     = pick(item, ['score', 'totalScore', 'points']);
+      const maxScore  = pick(item, ['maxScore', 'fullScore', 'total']);
+      const gain      = pick(item, ['gain', 'growth', 'improvement', 'diff', 'delta']);
+      const byStd     = pick(item, ['byStandard', 'breakdown', 'indicatorScores', 'standards', 'scoresByStandard']);
+      const answers   = pick(item, ['answers', 'responses', 'details', 'answerLog', 'items']);
+
+      sheet.appendRow([
+        asText(serverTime),
+        asText(timestamp),
+        asText(name),
+        asText(room),
+        number,
+        asText(mode),
+        score,
+        maxScore,
+        gain,
+        asText(byStd),
+        asText(answers),
+        asText(item)
+      ]);
+      added++;
+    });
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'success', rowsAdded: added }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    if (lock.hasLock()) {
+      lock.releaseLock();
+    }
+  }
+}
